@@ -1,0 +1,411 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,patterns}
+
+\newcommand{\todo}[1]{\textcolor{red}{#1}}
+\newcommand{\pair}[2]{#1\,/\,#2}
+
+\title{Who Is Running on My GPU? \\ Learning Workload Fingerprints from \\ Passive Telemetry and Active Probing}
+
+\author{Zhenyu Lei \& Xinyi Guo \\
+445-Group 27\\
+University of Rochester\\
+Rochester, NY 14627, USA\\
+\texttt{zhenyu.lei@rochester.edu, xguo39@ur.rochester.edu}
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\begin{document}
+
+\maketitle
+% Public copy: the template's camera-ready header would read "Published as a conference paper at ICLR 2027",
+% but this is a course report, not an ICLR paper.
+\lhead{CSC 445 final project report, University of Rochester, 2026}
+
+\begin{abstract}
+GPU sharing through NVIDIA's Multi-Process Service (MPS) keeps tenants out of each other's memory and processes, but not out of the L2 cache they share. We show that one unprivileged tenant on a single consumer GPU, with no performance counters, no multi-GPU link and no time-slicing, can name the model its neighbour runs and notice when the neighbour runs something it has never seen. Our \emph{active} attacker times a single-warp pointer chase through the shared L2, alongside the 50\,Hz telemetry that every user can read; our \emph{passive} attacker reads only the telemetry. A CNN--GRU encoder maps either signal to one embedding that names the workload, scores how unfamiliar it is, and adapts from a few labelled runs. On 6{,}026 runs of 14 workloads on an RTX 4070 Super, always tested on a recording session unseen in training, the active attacker identifies the workload at 0.999 balanced accuracy from 0.1\,s of data and rejects all windows from five unseen kinds of workload, where the prior 1\,Hz telemetry pipeline needs at least 1\,s and rejects 90\,\%. Most of this gain comes from the probe rather than the model. The attack has a clear limit: a compute or rendering co-tenant drops every model trained without it to 0.07--0.27 (chance 0.07), and one labelled run per class restores ours to 0.52--0.73. Project page, code and data: \url{https://zhenyv-lei.github.io/gpu-workload-fingerprinting/}.
+\end{abstract}
+
+\section{Introduction}
+
+GPUs are often shared: cloud containers, Kubernetes GPU sharing, NVIDIA's Multi-Process Service (MPS) and multi-model inference servers all place independent tenants on one card. Isolation stops a tenant from reading another's memory, kernels or processes, but both still run on the same hardware. We ask what this sharing reveals. Can an unprivileged tenant name the model its neighbour runs, and tell when the neighbour runs something unfamiliar? Knowing the architecture is the first step of model extraction \citep{hu2020deepsniffer,gao2024deeptheft}, lets an attacker prepare adversarial inputs on a public copy, and reveals which model a competitor serves. Defenders can use the same signal to audit GPU use without reading tenant data \citep{rahman2026detecting,monfared2026timing}.
+
+The simplest attack reads the device-wide telemetry that the NVIDIA Management Library (NVML) gives every user; NVIDIA restricted performance counters to administrators after they were shown to leak \citep{naghibijouybari2018rendered}, but left this telemetry open. The closest telemetry system \citep{rahman2026detecting} samples it at 1\,Hz and classifies hand-crafted statistics with a Random Forest. Because the hardware averages telemetry over 20--200\,ms, it shows how much of each resource a workload uses, not how it uses it: on our task this pipeline needs at least 1\,s of data, separates BERT from DistilBERT at only 0.94, and is weak at rejecting unknown workloads (area under the ROC curve, AUROC, of 0.79 on near unknowns). Active attacks see finer detail, but each relies on a particular platform: a multi-GPU machine \citep{dutta2023spy,zhang2025nvbleed}, time-slicing \citep{wei2020leaky}, or a partitioned data-centre GPU. Closest to our goal, \citet{gu2026behind} fingerprint 20 LLMs across Multi-Instance GPU (MIG) partitions of an H100 through memory-barrier contention, among a closed set of known models.
+
+Our key observation is that under MPS, the attacker's kernel runs at the same time as the victim's kernels and shares the L2 cache with them. The latency of a single dependent pointer chase therefore records the victim's sequence of kernels at millisecond resolution. We compare two attackers: a \emph{passive} one that reads five NVML fields at 50\,Hz, and an \emph{active} one that also runs this L2 probe. Both feed raw windows to a CNN--GRU encoder (a convolutional network followed by a gated recurrent unit) whose embedding names the workload, scores how unfamiliar it is, and adapts from a few labelled runs. Unlike the GPU fingerprinting work we know of, we also ask the open-world questions an attacker meets in practice: is the neighbour running something unknown, and can a new model be added from a few runs? Every test uses an unseen recording session. Our contributions are:
+\begin{itemize}
+\item \textbf{A dataset for GPU fingerprinting.} 6{,}026 runs of 14 workloads in 40 recording sessions, with NVML telemetry and L2 probe traces, unseen workloads, rendering victims and three kinds of co-tenant, with session-level splits and baselines, released under CC BY 4.0.
+\item \textbf{A weaker attacker.} A single-warp L2 probe needing only one consumer GPU under MPS.
+\item \textbf{Open-world fingerprinting across sessions} (Figure~\ref{fig:headline}). Against the prior pipeline, the active attacker decides from 0.1\,s instead of at least 1\,s and raises near-unknown AUROC from 0.79 to 0.95 and far-unknown rejection from 90\,\% to 100\,\%.
+\item \textbf{Where the gain comes from} (Table~\ref{tab:comparison}). Mostly from the probe; on telemetry the encoder helps with unknowns and co-tenants, the forest with known classes.
+\item \textbf{The limits of the attack.} Compute or rendering co-tenants break every model trained without them (0.07--0.27; 0.52--0.73 after one labelled run per class), clocks are locked, and the active attacker needs a shared MPS server.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.62\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/headline.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\caption{Our passive and active attackers against the prior telemetry pipeline (1\,Hz NVML counters, hand-crafted statistics, Random Forest), each tested on a recording session not used in training. Further right is better. The prior pipeline gets one sample per second, so it cannot classify a 0.1\,s window. Full numbers are in Table~\ref{tab:comparison}.}
+\label{fig:headline}
+\end{minipage}
+\end{figure}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Passive GPU side channels.}
+Early attacks read GPU performance counters and memory-allocation APIs to fingerprint websites and recover network structure \citep{naghibijouybari2018rendered}; the driver now restricts those counters to administrators. Memory-bus snooping recovers layer sequences \citep{hu2020deepsniffer} but needs physical access to the board. What an ordinary tenant can still read is aggregate telemetry: \citet{rahman2026detecting} detect hidden training jobs from 1\,Hz NVML counters with hand-crafted features and a Random Forest, and others infer architectures from aggregate profiles \citep{anwar2023infernet} or power traces \citep{gao2024deeptheft}. Our passive attacker reads the same source at 50\,Hz to tell several models apart, across sessions and under co-tenants.
+
+\paragraph{Active and contention-based attacks.}
+Prime+Probe attacks infer a victim's cache use from the attacker's own access latency \citep{osvik2006cache,liu2015last}. On GPUs, attackers time context switches under time-slicing \citep{wei2020leaky}, prime and probe a remote GPU's L2 cache across a multi-GPU machine \citep{dutta2023spy}, measure interconnect contention \citep{zhang2025nvbleed}, prime and probe the L2 from a web page \citep{giner2024generic}, or detect L2 evictions without any timer \citep{zhang2024invalidate}; the last two recover keystrokes and cryptographic keys rather than models. Closest to us, \citet{gu2026behind} show that memory barriers leak across MIG partitions of an H100 and identify 20 LLMs from the victim's kernel-launch pattern with a 1-D CNN, among known models only. We need one consumer GPU under MPS, and we add unknown rejection, few-shot enrolment and co-tenants (Table~\ref{tab:related}). Purpose-built timing kernels also expose compute and memory behaviour for governance \citep{monfared2026timing}.
+
+\paragraph{Learned classifiers, open-set recognition and few-shot learning.}
+Deep networks replaced hand-crafted features in website fingerprinting \citep{rimmer2018automated}; we test whether this holds for GPU traces, with a CNN--GRU \citep{donahue2015long,cho2014learning} against a Random Forest \citep{breiman2001random}. To reject unknowns we use maximum softmax probability \citep{hendrycks2017baseline}, energy \citep{liu2020energy}, distance to the $k$-th nearest training embedding \citep{sun2022out}, deep ensembles \citep{lakshminarayanan2017simple}, outlier exposure \citep{hendrycks2019deep} and, on the classical side, Isolation Forest \citep{liu2008isolation}. To add classes from few examples we compare prototypes \citep{snell2017prototypical}, a supervised contrastive objective \citep{khosla2020supervised} and fine-tuning. We know of no GPU fingerprinting work that evaluates unknown rejection, few-shot enrolment or co-tenants with a learned and a classical model on the same splits.
+
+\begin{table}[t]
+\caption{Side channels used to infer what a GPU or a model is doing, and what each asks of the attacker.}
+\label{tab:related}
+\centering
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Work & Signal & What the attacker needs \\
+\midrule
+\citet{naghibijouybari2018rendered} & performance counters, memory API & counters (now administrator-only) \\
+\citet{hu2020deepsniffer} & memory-bus traffic & physical access to the board \\
+\citet{wei2020leaky} & context-switch timing & time-sliced sharing \\
+\citet{dutta2023spy} & L2 prime+probe from another GPU & a multi-GPU machine \\
+\citet{zhang2025nvbleed} & interconnect contention & a multi-GPU machine \\
+\citet{giner2024generic} & L2 prime+probe & a web page with WebGPU \\
+\citet{zhang2024invalidate} & L2 evictions, no timer & a process on the same GPU \\
+\citet{gu2026behind} & memory-barrier contention & a MIG partition of an H100 \\
+\citet{rahman2026detecting} & NVML telemetry, 1\,Hz & an account on the machine \\
+\midrule
+Ours, passive & NVML telemetry, 50\,Hz & an account on the machine \\
+Ours, active & own L2 probe on the same GPU & one GPU shared through MPS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Threat model}
+
+The victim and the attacker are unprivileged processes of different tenants on one GPU (Figure~\ref{fig:overview}a). The attacker has no root access, no performance counters and no view of the victim's memory or processes; on our hardware, the driver shows none of the neighbour's processes from inside a container. Its goal is to name the victim's workload among $C$ known classes, or to say that it is none of them. The \emph{passive} attacker reads device-wide NVML counters, which needs only an account on the machine. The \emph{active} attacker also runs its own CUDA kernel, the probe, and combines both signals; we call this combination \emph{fusion}. The probe works only if the attacker's and the victim's kernels run at the same time and share the L2 cache. That requires both to be clients of the same MPS server, which is how MPS-based GPU sharing is set up (MPS merges clients with the same effective user ID; in our sessions both are processes of one user). Under default time-slicing the probe would see only scheduling gaps. Virtual machines with GPU passthrough, MIG partitions and multi-GPU interconnects are out of scope.
+
+\paragraph{Why existing defences miss it.} Restricting performance counters to administrators \citep{naghibijouybari2018rendered} leaves NVML telemetry open to every user. Lowering the telemetry rate does not help either: the forest still identifies the 14 workloads at 0.975 from telemetry decimated to 1\,Hz (Table~\ref{tab:comparison}). MPS shares the L2 between its clients by design; MIG partitions it, but even MIG partitions leak through memory barriers \citep{gu2026behind}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[font=\small, >=Stealth,
+  box/.style={draw, rounded corners=2pt, minimum height=8mm, align=center, inner sep=3pt},
+  ten/.style={box, fill=gray!10, minimum width=31mm, minimum height=11mm},
+  res/.style={box, fill=white, minimum width=20mm, minimum height=6.5mm, font=\footnotesize},
+  enc/.style={box, fill=blue!8}, sig/.style={box, fill=gray!12, minimum width=23mm},
+  dec/.style={box, fill=orange!12, minimum width=29mm}]
+% ---------- (a) threat model
+\node[ten, minimum width=29mm] (vic) at (0,3.45) {Victim tenant\\{\footnotesize one of $C$ workloads}};
+\node[ten, minimum width=37mm] (att) at (4.0,3.45) {Attacker tenant\\{\footnotesize no root, no counters}};
+\draw[dashed, thick, red!70!black] (1.8,2.55) -- (1.8,4.3);
+\node[font=\footnotesize, text=red!70!black] at (2.2,4.55) {isolation: no view of memory or processes};
+\node[box, fill=gray!28, minimum width=77mm, minimum height=17mm] (gpu) at (2.3,0.35) {};
+\node[font=\footnotesize, anchor=north west] at (-1.5,1.17) {One physical GPU};
+\node[res, minimum width=16mm] (sm) at (0,0.1) {SMs};
+\node[res, minimum width=16mm] (l2) at (2.95,0.1) {L2 cache};
+\node[res, minimum width=17mm] (pw) at (5.1,0.1) {power, util.};
+\draw[->, thick] (vic.south) -- node[left, font=\footnotesize] {kernels} (vic.south |- gpu.north);
+\draw[<->, thick, orange!80!black] (l2.north) -- node[right, font=\footnotesize, align=left, pos=0.62] {active:\\own probe} (l2.north |- att.south);
+\draw[->, thick, blue!70!black] (pw.north) -- node[right, font=\footnotesize, align=left, pos=0.62] {passive:\\NVML} (pw.north |- att.south);
+\node[font=\small] at (2.3,-0.95) {(a) Threat model};
+% ---------- (b) pipeline
+\begin{scope}[xshift=79mm, yshift=9mm]
+\node[sig] (tel) at (0,2.5) {Telemetry\\{\footnotesize 5 fields, 50\,Hz}};
+\node[sig] (prb) at (0,0.6) {Probe latency\\{\footnotesize 2 channels, 1\,kHz}};
+\node[enc, right=4mm of tel] (e1) {CNN--GRU\\encoder};
+\node[enc, right=4mm of prb] (e2) {CNN--GRU\\encoder};
+\draw[->] (tel) -- (e1); \draw[->] (prb) -- (e2);
+\node[box, fill=yellow!15] (z) at (5.2,1.55) {embedding $\vz$\\{\footnotesize $\vz_T$, $\vz_P$ or $[\vz_T;\vz_P]$}};
+\draw[->] (e1.east) -- ++(3mm,0) |- (z.west);
+\draw[->] (e2.east) -- ++(3mm,0) |- (z.west);
+\node[dec] (d1) at (9.05,2.6) {Linear head: known class};
+\node[dec] (d2) at (9.05,1.55) {Distance, energy: unknown};
+\node[dec] (d3) at (9.05,0.5) {New head rows: enrolment};
+\draw[->] (z.east) -- ++(3mm,0) |- (d1.west);
+\draw[->] (z.east) -- (d2.west);
+\draw[->] (z.east) -- ++(3mm,0) |- (d3.west);
+\node[font=\small] at (4.7,-1.85) {(b) Model};
+\end{scope}
+\end{tikzpicture}}
+\caption{(a) Victim and attacker are isolated tenants of one GPU. The passive attacker reads NVML counters; the active one also measures the latency of its own kernel on the shared L2 cache. (b) Each signal has its own CNN--GRU encoder, and the active attacker concatenates the two embeddings. Three decisions use the same embedding.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Signals}
+
+\paragraph{Telemetry.} We sample NVML at 50\,Hz; the driver updates power every 20\,ms and the utilisation counters every 200\,ms. We use five fields: power, GPU utilisation, memory-controller utilisation, streaming-multiprocessor (SM) clock and temperature. We leave out memory used, which depends on the allocator and on other tenants; the memory clock, which power management sets; and PCIe throughput, which identifies workloads at 0.95 when the victim is alone but 0.47 when another tenant loads data.
+
+\paragraph{L2 contention probe.} The probe is a persistent CUDA kernel with one warp. It follows a dependent pointer chase, \texttt{idx = buf[idx]}, around a random cycle of 128-byte slots in a 16\,MiB buffer. The buffer is larger than an SM's L1 cache and smaller than the 48\,MiB L2, and the loads bypass L1, so on an idle GPU every step hits in L2 and takes 129\,ns. When the victim evicts the probe's lines, steps miss to DRAM and take longer. Because each load depends on the one before, the GPU cannot overlap the misses to hide them (Appendix~\ref{app:probe}). The kernel timestamps short slices of the chase with the device's nanosecond timer, giving 1{,}300--7{,}700 records per second. We bin these at 1\,ms into two channels: mean latency and the logarithm of the record count. Running MPS and the probe slows victims by about 2\,\%.
+
+\paragraph{What the two signals look like.} Figure~\ref{fig:traces} shows one run of four victims. Telemetry is flat over the whole capture, so what tells victims apart is its level. BERT-base and DistilBERT draw 115\,W and 117\,W and load the memory controller at 21\,\% and 23\,\%, which is why telemetry confuses them. The probe instead varies over time: next to ResNet-50 its latency spikes about every 14\,ms, and next to ResNet-101 about every 23\,ms, consistent with one spike per forward pass. Its level moves too: the median step takes 129\,ns idle, 295\,ns next to BERT-base and 855\,ns next to SGEMM (Appendix~\ref{app:probe}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/traces.pdf}
+\caption{One run of four victims at batch size 16. \textbf{Top:} power over the 8\,s capture in a telemetry-only session, with the mean power and memory-controller utilisation. \textbf{Bottom:} probe latency over 100\,ms in a probe session. The $y$-axis is shared within each pair.}
+\label{fig:traces}
+\end{figure}
+
+\subsection{Data collection}
+
+All data come from one RTX 4070 Super (56 SMs, 48\,MiB L2, 220\,W power limit). We lock the SM clock at 1800\,MHz and the memory clock at 10501\,MHz, the highest setting that every workload sustains under the power limit. Otherwise the driver changes clocks with load and temperature, and the same workload looks different from run to run. A run is one victim process: 3\,s of warm-up followed by 8\,s of capture. A session runs every configuration several times in shuffled order after a 20-minute cold start. The session is our unit of generalisation: in a pilot, identical ResNet-50 runs recorded an hour apart could be told apart at 0.73, so every model is tested on a session it never saw. The 14 known classes are seven vision models (ResNet-18/50/101, ResNeXt-50, VGG-16, MobileNet-V3, ViT-B/16), BERT-base \citep{devlin2019bert}, DistilBERT \citep{sanh2019distilbert}, GPT-2, Qwen2.5-0.5B, SGEMM, an integer-hash kernel and an idle GPU. Each runs at up to three batch or problem sizes (39 configurations, pooled per class). We also record five kinds of workload never used in training (a ResNet-18 training step, a graph convolutional network (GCN), a 3-D video CNN, batched FFT and radix sort; short sessions without a cold start), three OpenGL renderers, and sessions with a third process as co-tenant: data loading, an unrelated training job, or a 60\,Hz renderer. Probe sessions record both signals; telemetry-only sessions use neither MPS nor the probe.
+
+\subsection{Model, baseline and decisions}
+
+\paragraph{Encoder.} Each signal has its own encoder (Figure~\ref{fig:overview}b). 1-D convolutions pick out the short pattern of individual kernels: 64 filters, kernel size 7 then 5, stride 2, batch normalisation and ReLU, with two layers for a 2\,s telemetry window ($5\times100$ samples) and five for a 2\,s probe window (2000 samples). A bidirectional GRU with 128 units per direction then models the order of those patterns, and the mean and maximum of its outputs over time form a 512-dimensional embedding $\vz$. For fusion the two embeddings are concatenated. A linear layer after dropout gives the class. The model has 0.18\,M parameters for telemetry and 0.42\,M for fusion. Telemetry is z-scored with training statistics, which keeps its absolute level. The probe, alone or in fusion, uses \emph{hybrid} normalisation: each window is z-scored on its own and its mean is added back as constant channels, so the network sees the shape of the contention and its level separately (Appendix~\ref{sec:carry} shows why this matters).
+
+\paragraph{Training.} AdamW \citep{loshchilov2019decoupled} with learning rate $10^{-3}$, weight decay $10^{-4}$, a cosine schedule, label smoothing 0.05, batch size 64, up to 150 epochs with early stopping (patience 30) on held-out training runs, and 32 random crops per run per epoch (60 epochs, patience 12 and 8 crops for the cross-day, co-tenant and rendering tests). Probe and fusion models use gain, offset, noise and masking augmentation; the telemetry model uses none. Other encoders do as well (Appendix~\ref{app:more}).
+
+\paragraph{Baseline.} We re-implement the classical pipeline of \citet{rahman2026detecting}: 25 statistics per channel of a window (moments, extrema, percentiles, skewness, kurtosis, eight spectral band energies and five autocorrelations), classified by a Random Forest with 300 trees. It uses the same signal, runs, splits and windows as our model. We call this baseline on telemetry decimated to 1\,Hz the \emph{prior pipeline}.
+
+\paragraph{Decisions.} The same embedding supports three decisions. \emph{Identify:} for observations longer than one window, we average the log-probabilities of consecutive windows. \emph{Reject unknowns:} we score each window by maximum softmax probability, energy, or the cosine distance to the 10th nearest training embedding, for one model or an ensemble of five. The forest's scores are one minus its maximum probability, the distance to the 10th nearest training window in feature space, and an Isolation Forest. The threshold flags 5\,\% of known validation windows. We test two kinds of unknown: \emph{near} unknowns are classes held out from training, several with a close relative among the known ones (e.g.\ DistilBERT for BERT); \emph{far} unknowns are the five kinds of workload never used in training. \emph{Adapt:} with $k$ labelled runs per class from the test session, we build class prototypes, fine-tune new rows of the linear head, or fine-tune the whole network; the forest is retrained on them.
+
+\section{Experiments}
+\label{sec:exp}
+
+Every experiment trains on some recording sessions and tests on one it has not seen. Windows from one session are not independent, so the unit of replication is the held-out session (3--6 per experiment, one per co-tenant type). We report balanced accuracy over windows; ``$\pm$'' is the standard deviation over held-out sessions, and we call two results \emph{tied} when they differ by less than about one standard deviation. Telemetry results use the telemetry-only sessions; probe and fusion results use the probe sessions. Most neural results use one seed; co-tenant adaptation averages three.
+
+\subsection{Comparison with the prior pipeline}
+\label{sec:headline}
+
+Does our design beat the prior telemetry pipeline, and which of its two parts, the signal or the model, is responsible? Figure~\ref{fig:headline} compares our two attackers with the prior pipeline, and Table~\ref{tab:comparison} adds the steps in between. \citet{rahman2026detecting} detect hidden training jobs, a binary task, so the prior-pipeline numbers are our re-implementation on our 14-way task, not numbers they report.
+
+\begin{table}[t]
+\caption{From the prior pipeline to ours, one change at a time. Row 1$\to$2 raises the sampling rate, 2$\to$3 swaps the forest for the CNN--GRU, rows 4--5 replace telemetry by the probe, and row 6 combines both signals. Columns: 14-class balanced accuracy at 2\,s and 0.1\,s windows; two-class accuracy at 2\,s on the two pairs that telemetry confuses most (probe rows: first three probe sessions); near-unknown AUROC (4 held-out classes, 3 rotations $\times$ 4 held-out sessions); percentage of far-unknown windows rejected at a 5\,\% false-alarm rate; accuracy after adapting with one labelled run per class under a compute or rendering co-tenant (mean of 3 seeds). Unknown columns show each family's best score on the test cells (forest: maximum probability or feature $k$NN; CNN--GRU: 5-model ensemble, $k$NN or energy), chosen the same way for every row and so optimistic for all. Higher is better; best per column in bold. $^\dagger$Our re-implementation of \citet{rahman2026detecting}.}
+\label{tab:comparison}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{\input{figures/comparison_table.tex}}
+\end{table}
+
+\paragraph{Prior pipeline against ours.} The active attacker beats or ties the prior pipeline on every task. It identifies the workload from one 0.1\,s window at 0.999, while 1\,Hz telemetry reaches 0.968 at 1\,s and 0.975 at 2\,s. On the two hardest pairs it reaches 0.98 and 0.96 against 0.94 and 0.90; on four later probe sessions it reaches 0.95 and 0.99, so the BERT gain is within one s.d.\ there. The largest gains are on unknown workloads: near-unknown AUROC rises from 0.79 to 0.95 and far-unknown rejection from 90\,\% to 100\,\%. The passive attacker, with the same access as the prior pipeline, is better on unknowns and under co-tenants and decides from 0.1\,s, but is 3 points lower on closed-set accuracy and tied on the hard pairs.
+
+\paragraph{Where the gain comes from.} Reading Table~\ref{tab:comparison} one change at a time (Appendix~\ref{app:more} walks through each step): sampling at 50\,Hz instead of 1\,Hz makes 0.1\,s windows possible; swapping the forest for the CNN--GRU on telemetry lowers closed-set accuracy (0.983 to 0.941) but raises near-unknown AUROC from 0.80 to 0.89; and swapping telemetry for the probe gives the largest gains, on 0.1\,s windows, the ResNet pair and near unknowns (AUROC 0.80 to 0.95). In short, the probe is the main source of the gain; the encoder is what lets the passive attacker beat the prior pipeline on unknowns and co-tenants.
+
+\subsection{Identification and observation time}
+\label{sec:time}
+
+How well does each signal identify the workloads, and how long must the attacker watch? On an unseen session, telemetry identifies the 14 workloads at 0.94--0.98 and the probe at 0.99 or above, even from 100\,ms windows (Table~\ref{tab:closed}). Telemetry's errors stay within two families: BERT-base is called DistilBERT in 47\,\% of its windows, and ResNet-101 is confused with BERT-base and ResNet-50. On the probe no class falls below 0.99 (Figure~\ref{fig:confusion}). A probe model trained on six sessions still scores 0.996 on sessions recorded two days later (forest 0.977), and adding three rendering workloads as victims keeps 17-class accuracy at 0.95--0.99.
+
+Figure~\ref{fig:tti} (left) combines evidence over 50--100\,ms windows. The probe reaches 0.993 after 100\,ms (two 50\,ms windows) and 0.996 after 200\,ms; fusion is at 1.00 from the first window. Telemetry gives 0.96 from one window and only 0.97 after 8\,s: its errors are systematic, not noise that averaging removes. Telemetry recorded while our probe runs (dotted; trained with augmentation) is 6--10 points lower, and 0.943 without augmentation (Appendix~\ref{sec:carry}), although the probe pushes the GPU-utilisation counter to about 100\,\% for every class. On the hardest pairs (Figure~\ref{fig:tti}, right), telemetry stops at 0.88--0.94 even with twenty times longer windows, while the probe reaches 0.97--1.00 from 100\,ms on these three sessions (on four later sessions, BERT/DistilBERT at 0.1\,s: CNN--GRU 0.88, forest 0.97).
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/tti.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/pairs.pdf}
+\end{minipage}
+\caption{\textbf{Left:} accuracy against observation time, with evidence accumulated over short windows (CNN--GRU, 14 classes; bands are $\pm1$ s.d.\ over held-out sessions). \textbf{Right:} two-class accuracy on the two hardest pairs against window length, leave one session out (telemetry: 4 telemetry-only sessions; probe: 3 probe sessions).}
+\label{fig:tti}
+\end{figure}
+
+\subsection{Unknown workloads and new classes}
+\label{sec:unknown}
+
+\paragraph{Near unknowns.} Can the attacker tell that its neighbour runs a workload outside its training set? We first hold out four of the 14 classes (three rotations). On telemetry the learned embedding is clearly better than the forest (AUROC 0.888 against 0.804), and a distance on hand-crafted features does not close the gap (0.612; Table~\ref{tab:open}). On the probe the best classical and learned scores are tied (0.951 and 0.947); on fusion the learned one leads by 0.016, and trails by 0.011 on four later sessions. Training on the 39 configurations as sub-classes raises AUROC to 0.969 (probe) and 0.976 (fusion); other training objectives lower it (Appendix~\ref{app:more}).
+
+\paragraph{Far unknowns.} Here all 14 classes are known. On the probe, the forest's maximum probability rejects only 37\,\%: it accepts every FFT, GCN and sort window as a known class (Figure~\ref{fig:unknowns}c). A $k$NN distance on the same features rejects 91--100\,\%, close to the learned ensemble's energy (96--100\,\%). So the forest's score, not its features, is at fault, probably because its leaves cover the whole feature space. The embeddings show why distance scores behave differently on the two signals (Figure~\ref{fig:unknowns}a,b). In the telemetry embedding the far unknowns form their own groups, away from every known class; in the probe embedding FFT, GCN and sort lie next to SGEMM. The learned $k$NN distance therefore rejects 100\,\% of them on telemetry but only 52\,\% on the probe, where the energy of the classification head flags 96\,\% (Table~\ref{tab:open}).
+
+\paragraph{New classes.} Enrolling four new classes from three runs each, fine-tuned head rows reach 14-class accuracy 0.94 on the probe and a retrained forest 0.95 (Table~\ref{tab:enrol}), so few-run enrolment favours neither.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/unknowns.pdf}
+\caption{(a,b) t-SNE of CNN--GRU embeddings of 2\,s windows from one held-out session (colours: the 14 known classes) and from the five far unknowns (black, hollow). (c) Percentage of probe windows of each far unknown rejected at a 5\,\% false-alarm rate, for two classical scores (top rows) and two scores of the CNN--GRU ensemble (bottom rows); mean over six held-out sessions (Table~\ref{tab:open} averages the four sessions recorded last).}
+\label{fig:unknowns}
+\end{figure}
+
+\subsection{Other tenants on the same GPU}
+\label{sec:cotenant}
+
+Does the fingerprint survive a third tenant (Figure~\ref{fig:cotenant})? A data-loading co-tenant costs telemetry 9--15 points and leaves the probe almost untouched (0.97--0.98). A compute or rendering co-tenant is much worse: it slows the victim to a third of its speed, doubles the probe's baseline latency, and drops every clean-trained model to 0.07--0.27 (chance 0.07), the probe included. The fingerprint is still there: a forest trained and tested within one co-tenant session, an upper bound, reaches 0.73--0.84. Training with the other co-tenant types does not transfer to a new type (0.07--0.31), but one labelled run per class under the new co-tenant lifts both attackers to 0.52--0.73 (Table~\ref{tab:comparison}). On telemetry the fine-tuned CNN--GRU adapts better than the retrained forest (0.61 and 0.73 against 0.55). On the probe under rendering the forest is better (0.52 against 0.27), possibly because the renderer is not an MPS client and so time-slices with the probe.
+
+\subsection{Limitations}
+
+The largest threat to validity is the clock: all results come from one GPU model at locked clocks, which an unprivileged tenant cannot set. At 2505\,MHz the probe falls to 0.46 and telemetry to chance; three labelled runs per class restore only the probe (to 0.96; Appendix~\ref{sec:carry}). Each rendering and far-unknown workload is a single synthetic program, most neural results use one seed, and co-tenant results rest on one session per co-tenant type. We did not re-implement prior active attacks, which need multi-GPU links, time-slicing or MIG, so we do not claim that our probe beats them. The prior pipeline and our active attacker are tested on different sessions. We did not measure the probe's capacity as a covert channel. \emph{Ethics:} every process observed was our own, on our own GPU.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A shared GPU leaks which model a tenant runs to an attacker with one consumer GPU and one warp; the probe, more than the model, beats the prior telemetry pipeline. Rate-limiting telemetry does not stop it; we suggest hiding telemetry from unprivileged tenants and not sharing an MPS server between untrusted tenants.
+
+\subsubsection*{Reproducibility statement}
+The collection code, models, job lists, per-run results (one JSON per trained model) and the script that rebuilds every figure and table are in our repository. One CNN--GRU trains in 10--90\,s and one forest in seconds; the 2{,}830 stored training runs took 81 hours of compute. Section~\ref{sec:methods} and the appendix give all settings. On the GPU of Section~\ref{sec:methods} we used Ubuntu 24.04.5, NVIDIA driver 595.99.02, CUDA 13.0, Python 3.12.3, PyTorch 2.14.1, scikit-learn 1.9.1, CuPy 14.2.0 and nvidia-ml-py 13.615.71. The raw recordings and the session splits used here are at \url{https://huggingface.co/datasets/zhenyu-lei/gpufp-dataset-v1} (CC BY 4.0).
+
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+
+\section{What the channels carry}
+\label{sec:carry}
+
+Three controlled experiments explain the results of Section~\ref{sec:exp}.
+
+\paragraph{Telemetry carries level; the probe carries shape.} If each telemetry window is z-scored on its own, which removes its level and keeps its shape, the forest falls from 0.983 to 0.425. Telemetry identifies a workload by how much power and utilisation it draws. This also explains two training choices: the gain and offset augmentation that we designed to imitate drift lowers the telemetry CNN--GRU from 0.943 to 0.868 (measured on four probe sessions) by destroying exactly those levels, and telemetry sampled at 1\,Hz is almost as good as 50\,Hz for the forest (0.975). The probe is the opposite. With global normalisation the CNN--GRU scores 0.957 on a held-out session; with hybrid normalisation, which exposes the shape, it scores 0.992. The shape of contention survives across sessions, and its level drifts.
+
+\paragraph{Weight values leak weakly; memory placement leaks strongly.} We compare ResNet-50 and BERT at batch size 16, each with random and with pretrained weights. With the allocation order held fixed, the probe cannot tell them apart (0.44--0.48, chance 0.5), as expected, because values change neither the kernel sequence nor the memory traffic. Telemetry sees at most a weak difference (0.73 for ResNet-50), from data-dependent switching power. However, a single transient 220\,MB allocation before BERT is built, with nothing else changed, moves the victim's later buffers and is detected at 0.88--1.00 by both channels. A fingerprint is therefore partly a property of the victim's construction path and framework version, not only of its architecture.
+
+\paragraph{A clock change is a new domain.} A 1800\,MHz model on a 2505\,MHz pilot session (ViT, SGEMM power-capped) drops to 0.46 on the probe and to chance on telemetry. Three runs per class restore the probe model to 0.96 by fine-tuning. The telemetry model reaches only 0.20 with five. The normalised contention shape can be re-aligned from a few samples, and absolute levels cannot.
+
+\section{The L2 probe}
+\label{app:probe}
+
+Figure~\ref{fig:probe} illustrates the probe and shows the distribution of its latency records. On an idle GPU it is a single spike at 129\,ns. Next to a victim the whole distribution moves and spreads: the median is 295\,ns with BERT-base and 855\,ns with SGEMM, and ResNet-50 adds a tail that reaches 1{,}300\,ns. The record rate falls from 7{,}700 per second when idle to 1{,}300--3{,}400 under load, which is why the record count is the second input channel. Against a native run, the combined cost of MPS and the probe is about 2\,\% of victim throughput on average and 10\,\% for the integer-hash kernel.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{0.50\linewidth}
+\centering
+\resizebox{\linewidth}{!}{
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  pl/.style={draw, minimum size=5.2mm, fill=orange!45}, vl/.style={draw, minimum size=5.2mm, fill=gray!35},
+  ev/.style={draw=red!75!black, thick, minimum size=5.2mm, pattern=north east lines, pattern color=red!60}]
+\node[anchor=west] at (-0.35,2.25) {L2 cache, shared by both tenants};
+\foreach \i/\t in {0/pl,1/vl,2/pl,3/ev,4/vl,5/pl,6/vl,7/pl,8/ev,9/pl,10/vl}
+  \node[\t] (c\i) at (\i*0.62,0.9) {};
+\draw[->, orange!80!black, thick] (c0.north) to[bend left=50] (c5.north);
+\draw[->, orange!80!black, thick] (c5.north) to[bend right=55] (c2.north);
+\draw[->, orange!80!black, thick] (c2.south) to[bend right=40] (c9.south);
+\draw[->, orange!80!black, thick] (c9.south) to[bend left=45] (c7.south);
+\node[draw, fill=gray!15, minimum width=30mm, minimum height=5.5mm] (dram) at (3.4,-0.75) {DRAM};
+\draw[->, red!75!black, thick] (c3.south) -- (c3.south |- dram.north);
+\draw[->, red!75!black, thick] (c8.south) -- (c8.south |- dram.north) node[midway, right] {miss: slow};
+\node[pl, label=right:{probe line (hit: 129\,ns)}] at (-0.1,-1.75) {};
+\node[vl, label=right:{victim line}] at (4.3,-1.75) {};
+\node[ev, label=right:{probe line evicted by the victim}] at (-0.1,-2.45) {};
+\end{tikzpicture}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/probe_hist.pdf}
+\end{minipage}
+\caption{\textbf{Left:} the probe chases pointers through its own lines in the shared L2 cache. A line that the victim has evicted must be fetched from DRAM, which takes longer. \textbf{Right:} distribution of the probe's latency records on an idle GPU and next to three victims (one 8\,s run each; both axes are non-linear).}
+\label{fig:probe}
+\end{figure}
+
+\section{Additional results}
+\label{app:more}
+
+Tables~\ref{tab:closed}--\ref{tab:open} and Figures~\ref{fig:confusion}--\ref{fig:cotenant} give the full results behind Section~\ref{sec:exp}.
+
+\paragraph{Where the gain comes from, step by step.} Table~\ref{tab:comparison} shows four effects. (i) Sampling at 50\,Hz instead of 1\,Hz (row 1$\to$2) changes closed-set accuracy little, but makes 0.1\,s windows possible and raises far-unknown rejection from 90\,\% to 96\,\%. (ii) Swapping the forest for the CNN--GRU on telemetry (row 2$\to$3) lowers closed-set accuracy (0.983 to 0.941) but raises near-unknown AUROC from 0.80 to 0.89 and improves co-tenant adaptation. (iii) Swapping telemetry for the probe with the forest kept (row 2$\to$4) raises 0.1\,s accuracy from 0.973 to 0.996, the ResNet pair from 0.93 to 1.00 and near-unknown AUROC from 0.80 to 0.95. This step also changes the sessions, from telemetry-only to probe sessions with MPS. (iv) On the probe, the CNN--GRU (row 5) separates BERT from DistilBERT better at 2\,s (0.98 against 0.90, and 0.98 against 0.93 on four later sessions; the forest reaches 0.97--0.99 at 0.1--1\,s) and ties or slightly beats the forest elsewhere, except under a rendering co-tenant.
+
+\paragraph{Enrolling new classes.} To enrol new classes we train on ten and add four from $k$ runs each. On the probe, prototypes in the frozen embedding recall the new classes at only 0.38 (14-class accuracy 0.81), mostly because each new class falls onto a known relative. Fine-tuning new head rows reaches 14-class accuracy 0.94 at $k=3$, and a retrained forest 0.95 (Table~\ref{tab:enrol}). Few-run enrolment is therefore not an advantage of the learned model.
+
+\paragraph{Other encoders.} On the probe (2\,s windows, first three sessions), a 1-D ResNet \citep{he2016deep}, a bidirectional GRU and a small Transformer \citep{vaswani2017attention} reach 0.998, 0.992 and 0.992, against 0.994 for the CNN--GRU.
+
+\paragraph{Other scores and objectives for unknown rejection.} An Isolation Forest is the weakest near-unknown score on every input (0.60--0.67). On the probe, prototypical and supervised contrastive objectives lower near-unknown AUROC (single-model $k$NN: 0.930 to 0.898 and 0.902), and so does outlier exposure on the five unseen kinds of workload (ensemble: 0.947 to 0.912).
+
+\paragraph{Rendering workloads.} Fingerprinting is not limited to deep learning. With three OpenGL workloads added as victims (17 classes, three held-out sessions), each renderer is recalled at 0.97--1.00 by every model on 2\,s windows, and 17-class accuracy stays at 0.95--0.99, so the extra classes do not hurt the original 14. On the probe the renderers leave a signature that no CUDA victim has. For the uncapped ray-marching and particle workloads, the probe's latency stays at its idle level while its record count drops, consistent with the renderer, which is not an MPS client, taking whole time slices instead of sharing the cache. These are three synthetic programs, one per kind; telling real games apart is a harder question that we did not test.
+
+
+
+\begin{table}[ht]
+\caption{Closed-set identification of 14 workloads, leave one session out. Telemetry: 4 telemetry-only sessions. Probe and fusion: 6 probe sessions. ``Days later'': trained on those 6 sessions, tested on 4 sessions recorded two days after the last of them.}
+\label{tab:closed}
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Input & Window & Random Forest & CNN--GRU & 1-D ResNet \\
+\midrule
+Telemetry (5 fields) & 2\,s   & $\mathbf{0.983}\pm0.009$ & $0.941\pm0.023$ & $0.976\pm0.009$ \\
+Telemetry (5 fields) & 0.5\,s & $\mathbf{0.973}\pm0.009$ & $0.950\pm0.025$ & $0.964\pm0.010$ \\
+\midrule
+Probe & 0.1\,s & $0.996\pm0.001$ & $\mathbf{0.997}\pm0.001$ & -- \\
+Probe & 2\,s   & $0.989\pm0.005$ & $\mathbf{0.998}\pm0.001$ & -- \\
+Fusion & 0.1\,s & $0.995\pm0.003$ & $\mathbf{0.999}\pm0.000$ & -- \\
+Fusion & 2\,s   & $0.988\pm0.005$ & $\mathbf{0.999}\pm0.000$ & -- \\
+\midrule
+Probe, days later & 2\,s & $0.977\pm0.002$ & $\mathbf{0.996}\pm0.002$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Enrolment of 4 new classes from $k$ runs each: 14-class balanced accuracy, forest retrained\,/\,CNN--GRU with new head rows (3 rotations $\times$ 4 held-out sessions).}
+\label{tab:enrol}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Input & $k=1$ & $k=3$ & $k=5$ \\
+\midrule
+Telemetry & \pair{0.837}{0.801} & \pair{0.969}{0.930} & \pair{0.978}{0.942} \\
+Probe     & \pair{0.843}{0.827} & \pair{0.954}{0.939} & \pair{0.962}{0.942} \\
+Fusion    & \pair{0.854}{0.862} & \pair{0.955}{0.955} & \pair{0.967}{0.961} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.74\linewidth]{figures/confusion.pdf}
+\caption{Row-normalised confusion matrices of the CNN--GRU, summed over held-out sessions. Red numbers are off-diagonal cells in per cent (cells below 1.5\,\% are not labelled). Telemetry errors concentrate in the BERT and ResNet families. The probe resolves them.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{table}[ht]
+\caption{Open-set rejection, 2\,s windows. Near unknowns: 4 of 14 classes held out, 3 rotations $\times$ 4 held-out sessions, AUROC. Far unknowns: 5 unseen kinds of workload, 4 held-out sessions, percentage of unknown windows rejected at a 5\,\% false-alarm rate. Best classical and best learned score in bold.}
+\label{tab:open}
+\centering
+\small
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{Classical} & \multicolumn{2}{c}{Learned (5-model ensemble)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & Input & Forest max.\ prob. & Feature $k$NN & $k$NN distance & Energy \\
+\midrule
+\multirow{3}{*}{Near (AUROC)} & Telemetry & \textbf{0.804} & 0.612 & \textbf{0.888} & 0.769 \\
+ & Probe  & \textbf{0.951} & 0.947 & \textbf{0.947} & 0.872 \\
+ & Fusion & \textbf{0.935} & 0.777 & \textbf{0.951} & 0.862 \\
+\midrule
+\multirow{3}{*}{Far (\% rejected)} & Telemetry & \textbf{96} & 5 & \textbf{100} & 59 \\
+ & Probe  & 37 & \textbf{91} & 52 & \textbf{96} \\
+ & Fusion & \textbf{100} & 60 & \textbf{100} & \textbf{100} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/cotenant.pdf}
+\caption{A compute (top) or rendering (bottom) co-tenant, 14 classes, 2\,s windows. Bars: a model trained on clean sessions and tested without the co-tenant, with it, and after adaptation with one labelled run per class under it (mean of 3 seeds; the CNN--GRU is fully fine-tuned and the forest retrained). Dashed red: a forest trained and tested inside the co-tenant session. Dotted: chance.}
+\label{fig:cotenant}
+\end{figure}
+
+\end{document}

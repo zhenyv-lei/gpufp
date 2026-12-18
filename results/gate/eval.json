@@ -1,0 +1,144 @@
+{
+ "win_s": 2.0,
+ "perms": 100,
+ "rungs": {
+  "rung1_sanity": {
+   "pair": [
+    "resnet50_b8",
+    "resnet50_b32"
+   ],
+   "runs": [
+    30,
+    30
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": 0.0
+  },
+  "rung2_depth": {
+   "pair": [
+    "resnet50_b16",
+    "resnet101_b16"
+   ],
+   "runs": [
+    30,
+    30
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": 0.0
+  },
+  "rung3_critical": {
+   "pair": [
+    "resnet50_b16",
+    "resnext50_b16"
+   ],
+   "runs": [
+    30,
+    30
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 0.9958333333333333,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 0.9791666666666667,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": 0.02083333333333326
+  },
+  "rung3b_tput_matched": {
+   "pair": [
+    "resnet50_b20",
+    "resnext50_b16"
+   ],
+   "runs": [
+    30,
+    30
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 1.0,
+     "p_perm": 0.009900990099009901,
+     "n_windows": 240,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": 0.0
+  }
+ },
+ "pass": {
+  "rung1_P1_separates": true,
+  "rung3_critical": {
+   "P2_ge_0.70": true,
+   "P2_p_lt_0.05": true,
+   "margin_ge_0.15": false
+  },
+  "rung3b_tput_matched": {
+   "P2_ge_0.70": true,
+   "P2_p_lt_0.05": true,
+   "margin_ge_0.15": false
+  }
+ },
+ "gate_pass": false
+}

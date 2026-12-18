@@ -1,0 +1,122 @@
+{
+ "tag": "tti-s4_P2_cnngru_hybrid_w0.02_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3,s4",
+  "test_session": "s4",
+  "classes": null,
+  "channel": "P2",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 0.02,
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "seed": 0,
+  "out": "results/tti",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "single_window_balacc": 0.9575916708788423,
+ "curve": [
+  {
+   "T_s": 0.1,
+   "n_windows": 5,
+   "balacc": 0.9666666666666667,
+   "n_runs": 195
+  },
+  {
+   "T_s": 0.2,
+   "n_windows": 10,
+   "balacc": 0.9666666666666667,
+   "n_runs": 195
+  },
+  {
+   "T_s": 0.3,
+   "n_windows": 15,
+   "balacc": 0.9666666666666667,
+   "n_runs": 195
+  },
+  {
+   "T_s": 0.5,
+   "n_windows": 25,
+   "balacc": 0.9666666666666667,
+   "n_runs": 195
+  },
+  {
+   "T_s": 0.75,
+   "n_windows": 38,
+   "balacc": 0.9666666666666667,
+   "n_runs": 195
+  },
+  {
+   "T_s": 1.0,
+   "n_windows": 50,
+   "balacc": 0.9666666666666667,
+   "n_runs": 195
+  },
+  {
+   "T_s": 1.5,
+   "n_windows": 75,
+   "balacc": 0.9714285714285714,
+   "n_runs": 195
+  },
+  {
+   "T_s": 2.0,
+   "n_windows": 100,
+   "balacc": 0.9761904761904762,
+   "n_runs": 195
+  },
+  {
+   "T_s": 3.0,
+   "n_windows": 150,
+   "balacc": 0.9714285714285714,
+   "n_runs": 195
+  },
+  {
+   "T_s": 4.0,
+   "n_windows": 200,
+   "balacc": 0.9761904761904762,
+   "n_runs": 195
+  },
+  {
+   "T_s": 6.0,
+   "n_windows": 300,
+   "balacc": 0.9761904761904762,
+   "n_runs": 195
+  },
+  {
+   "T_s": 8.0,
+   "n_windows": 400,
+   "balacc": 0.980952380952381,
+   "n_runs": 195
+  }
+ ],
+ "time_to_identify_s": {
+  "0.9": 0.1,
+  "0.95": 0.1,
+  "0.99": null
+ },
+ "best_val_balacc": 0.9579201936929945,
+ "epochs_run": 150,
+ "secs": 249.01011514663696,
+ "ts": "2026-10-21T20:20:47"
+}

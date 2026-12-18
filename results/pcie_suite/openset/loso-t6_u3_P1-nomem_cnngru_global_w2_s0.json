@@ -1,0 +1,137 @@
+{
+ "tag": "loso-t6_u3_P1-nomem_cnngru_global_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "t5,t6,t7,t8",
+  "test_session": "t6",
+  "unknown_split": 3,
+  "unknown": null,
+  "unknown_sessions": null,
+  "channel": "P1-nomem",
+  "model": "cnngru",
+  "norm": "global",
+  "win": 2.0,
+  "supcon": 0.0,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "fur": 0.05,
+  "knn": 10,
+  "mcd": 0,
+  "ensemble": 1,
+  "seed": 0,
+  "no_aug": true,
+  "out": "results/pcie_suite/openset",
+  "tag": null
+ },
+ "known": [
+  "distilbert",
+  "gpt2",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16"
+ ],
+ "unknown": [
+  "resnet101",
+  "bert_base",
+  "vit_b16",
+  "idle"
+ ],
+ "scores": {
+  "rf_msp": {
+   "auroc": 0.830469827586207,
+   "auroc_run": 0.8147586206896552,
+   "open_f1": 0.8987557028965717,
+   "closed_balacc": 0.9983333333333334,
+   "thr": 0.27327499999999993,
+   "unknown_reject_rate": 0.485,
+   "known_accept_rate": 0.9758620689655172,
+   "per_class_reject": {
+    "bert_base": 0.36666666666666664,
+    "idle": 1.0,
+    "resnet101": 0.9166666666666666,
+    "vit_b16": 0.0
+   },
+   "unknown_reject_rate_run": 0.5
+  },
+  "nn_msp": {
+   "auroc": 0.6841810344827586,
+   "auroc_run": 0.695448275862069,
+   "open_f1": 0.8331392396231284,
+   "closed_balacc": 0.9966666666666667,
+   "thr": 0.06916029751300812,
+   "unknown_reject_rate": 0.265,
+   "known_accept_rate": 0.9413793103448276,
+   "per_class_reject": {
+    "bert_base": 0.06666666666666667,
+    "idle": 1.0,
+    "resnet101": 0.48333333333333334,
+    "vit_b16": 0.0
+   },
+   "unknown_reject_rate_run": 0.28
+  },
+  "nn_energy": {
+   "auroc": 0.6069137931034483,
+   "auroc_run": 0.6064827586206897,
+   "open_f1": 0.8082756115598627,
+   "closed_balacc": 0.9966666666666667,
+   "thr": -4.296546936035156,
+   "unknown_reject_rate": 0.18,
+   "known_accept_rate": 0.9362068965517242,
+   "per_class_reject": {
+    "bert_base": 0.0,
+    "idle": 1.0,
+    "resnet101": 0.26666666666666666,
+    "vit_b16": 0.0
+   },
+   "unknown_reject_rate_run": 0.16
+  },
+  "nn_knn": {
+   "auroc": 0.8325560344827586,
+   "auroc_run": 0.8270344827586207,
+   "open_f1": 0.8966175253597005,
+   "closed_balacc": 0.9966666666666667,
+   "thr": 0.009279409423470497,
+   "unknown_reject_rate": 0.51,
+   "known_accept_rate": 0.9655172413793104,
+   "per_class_reject": {
+    "bert_base": 0.4,
+    "idle": 1.0,
+    "resnet101": 0.9666666666666667,
+    "vit_b16": 0.0
+   },
+   "unknown_reject_rate_run": 0.52
+  },
+  "nn_dist": {
+   "auroc": 0.6260172413793103,
+   "auroc_run": 0.6246896551724137,
+   "open_f1": 0.8012199014503163,
+   "closed_balacc": 0.9983333333333334,
+   "thr": 0.23901183903217316,
+   "unknown_reject_rate": 0.1,
+   "known_accept_rate": 0.9568965517241379,
+   "per_class_reject": {
+    "bert_base": 0.0,
+    "idle": 1.0,
+    "resnet101": 0.0,
+    "vit_b16": 0.0
+   },
+   "unknown_reject_rate_run": 0.1
+  }
+ },
+ "best_val_balacc": 1.0,
+ "n_test_windows": 780,
+ "n_unknown_windows": 200,
+ "secs": 16.815762042999268,
+ "ts": "2026-10-24T09:56:17"
+}

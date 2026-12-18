@@ -1,0 +1,116 @@
+{
+ "tag": "loso-s10_ufar_fusion-nomem_classical_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10",
+  "test_session": "s10",
+  "unknown_split": 1,
+  "unknown": "none",
+  "unknown_sessions": "f2",
+  "channel": "fusion-nomem",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 2.0,
+  "supcon": 0.0,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "fur": 0.05,
+  "knn": 10,
+  "mcd": 20,
+  "ensemble": 1,
+  "subclass": false,
+  "oe_sessions": null,
+  "oe_w": 0.5,
+  "no_nn": true,
+  "seed": 0,
+  "no_aug": false,
+  "out": "results/q_openset_classical/far",
+  "tag": null
+ },
+ "known": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "unknown": [
+  "fft",
+  "gcn",
+  "sort",
+  "train_resnet18",
+  "video3d"
+ ],
+ "scores": {
+  "rf_msp": {
+   "auroc": 0.9995448717948718,
+   "auroc_run": 1.0,
+   "open_f1": 0.9706346747580761,
+   "closed_balacc": 1.0,
+   "thr": 0.1889749999999999,
+   "unknown_reject_rate": 1.0,
+   "known_accept_rate": 0.9512820512820512,
+   "per_class_reject": {
+    "fft": 1.0,
+    "gcn": 1.0,
+    "sort": 1.0,
+    "train_resnet18": 1.0,
+    "video3d": 1.0
+   },
+   "unknown_reject_rate_run": 1.0
+  },
+  "feat_knn": {
+   "auroc": 0.8473333333333334,
+   "auroc_run": 0.8626666666666666,
+   "open_f1": 0.895427129169634,
+   "closed_balacc": 1.0,
+   "thr": 11.948984550438286,
+   "unknown_reject_rate": 0.605,
+   "known_accept_rate": 0.9474358974358974,
+   "per_class_reject": {
+    "fft": 1.0,
+    "gcn": 1.0,
+    "sort": 1.0,
+    "train_resnet18": 0.025,
+    "video3d": 0.0
+   },
+   "unknown_reject_rate_run": 0.6
+  },
+  "iforest": {
+   "auroc": 0.6418205128205128,
+   "auroc_run": 0.6291282051282051,
+   "open_f1": 0.8131273787019637,
+   "closed_balacc": 1.0,
+   "thr": 0.5244613288991056,
+   "unknown_reject_rate": 0.105,
+   "known_accept_rate": 0.9461538461538461,
+   "per_class_reject": {
+    "fft": 0.35,
+    "gcn": 0.075,
+    "sort": 0.1,
+    "train_resnet18": 0.0,
+    "video3d": 0.0
+   },
+   "unknown_reject_rate_run": 0.02
+  }
+ },
+ "n_test_windows": 980,
+ "n_unknown_windows": 200,
+ "secs": 9.201682329177856,
+ "ts": "2026-10-26T23:12:33"
+}

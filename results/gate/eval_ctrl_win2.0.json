@@ -1,0 +1,100 @@
+{
+ "win_s": 2.0,
+ "perms": 50,
+ "rungs": {
+  "null": {
+   "pair": [
+    "resnet50_b16",
+    "resnet50_b16_dup"
+   ],
+   "runs": [
+    30,
+    30
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 0.4583333333333333,
+     "p_perm": 0.8431372549019608,
+     "n_windows": 240,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 0.5041666666666667,
+     "p_perm": 0.5098039215686274,
+     "n_windows": 240,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 0.45,
+     "p_perm": 0.8235294117647058,
+     "n_windows": 240,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": -0.05416666666666664
+  },
+  "cross": {
+   "pair": [
+    "gate_null/resnet50_b16",
+    "gate/resnet50_b16"
+   ],
+   "runs": [
+    30,
+    30
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 0.7333333333333334,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 240,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 0.7250000000000001,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 240,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 0.725,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 240,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": -1.1102230246251565e-16
+  },
+  "cross_rung3": {
+   "pair": [
+    "gate_null/resnet50_b16",
+    "gate/resnext50_b16"
+   ],
+   "runs": [
+    30,
+    30
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 0.9791666666666667,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 240,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 0.9833333333333334,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 240,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 1.0,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 240,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": 0.016666666666666607
+  }
+ },
+ "gate_pass": null
+}

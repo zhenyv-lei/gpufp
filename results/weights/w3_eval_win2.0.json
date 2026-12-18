@@ -1,0 +1,38 @@
+{
+ "win_s": 2.0,
+ "perms": 20,
+ "rungs": {
+  "bert_placement_control": {
+   "pair": [
+    "data/w3/bert_base__16",
+    "data/w3/bert_base_pad__16"
+   ],
+   "runs": [
+    15,
+    15
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 1.0,
+     "p_perm": 0.047619047619047616,
+     "n_windows": 120,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 1.0,
+     "p_perm": 0.047619047619047616,
+     "n_windows": 120,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 0.8833333333333333,
+     "p_perm": 0.047619047619047616,
+     "n_windows": 120,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": -0.1166666666666667
+  }
+ },
+ "gate_pass": null
+}

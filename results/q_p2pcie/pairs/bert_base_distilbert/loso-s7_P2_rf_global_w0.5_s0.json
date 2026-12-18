@@ -1,0 +1,48 @@
+{
+ "tag": "loso-s7_P2_rf_global_w0.5_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10",
+  "classes": "bert_base,distilbert",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s7",
+  "channel": "P2",
+  "win": 0.5,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/q_p2pcie/pairs/bert_base_distilbert",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert"
+ ],
+ "balacc": 0.9770833333333333,
+ "macro_f1": 0.9770808464460119,
+ "run_balacc": 1.0,
+ "n_windows": 480,
+ "n_runs": 30,
+ "n_feats": 50,
+ "per_class_recall": {
+  "bert_base": 0.9875,
+  "distilbert": 0.9666666666666667
+ },
+ "confusion": [
+  [
+   237,
+   3
+  ],
+  [
+   8,
+   232
+  ]
+ ],
+ "train_runs": 90,
+ "test_runs": 30,
+ "secs": 2.043764114379883,
+ "ts": "2026-10-25T12:47:31"
+}

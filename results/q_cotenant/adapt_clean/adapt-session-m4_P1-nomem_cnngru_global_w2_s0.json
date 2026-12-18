@@ -1,0 +1,112 @@
+{
+ "tag": "adapt-session-m4_P1-nomem_cnngru_global_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "t5,t6,t7,t8,m4",
+  "test_session": "m4",
+  "mode": "session",
+  "unknown_split": 1,
+  "channel": "P1-nomem",
+  "model": "cnngru",
+  "norm": "global",
+  "win": 2.0,
+  "ks": "0,1,2",
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "ft_epochs": 30,
+  "seed": 0,
+  "no_aug": true,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "out": "results/q_cotenant/adapt_clean",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "known": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "unknown": [],
+ "base_val_balacc": 0.9553571428571429,
+ "test_runs": 89,
+ "results": [
+  {
+   "k": 0,
+   "none": {
+    "balacc": 0.1173469387755102,
+    "balacc_run": 0.11224489795918369
+   }
+  },
+  {
+   "k": 1,
+   "none": {
+    "balacc": 0.1173469387755102,
+    "balacc_run": 0.11224489795918369
+   },
+   "proto": {
+    "balacc": 0.4630102040816326,
+    "balacc_run": 0.5051020408163265
+   },
+   "head": {
+    "balacc": 0.4961734693877551,
+    "balacc_run": 0.5612244897959183
+   },
+   "full": {
+    "balacc": 0.625,
+    "balacc_run": 0.663265306122449
+   }
+  },
+  {
+   "k": 2,
+   "none": {
+    "balacc": 0.1173469387755102,
+    "balacc_run": 0.11224489795918369
+   },
+   "proto": {
+    "balacc": 0.4247448979591836,
+    "balacc_run": 0.4744897959183674
+   },
+   "head": {
+    "balacc": 0.47704081632653056,
+    "balacc_run": 0.5229591836734694
+   },
+   "full": {
+    "balacc": 0.6020408163265305,
+    "balacc_run": 0.6428571428571429
+   }
+  }
+ ],
+ "secs": 103.87820053100586,
+ "ts": "2026-10-26T08:49:22"
+}

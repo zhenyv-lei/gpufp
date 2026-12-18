@@ -1,0 +1,48 @@
+{
+ "tag": "loso-t7_P1-nomem+pcie_rf_global_w0.5_s0",
+ "args": {
+  "root": "data",
+  "sessions": "t5,t6,t7,t8",
+  "classes": "gpt2,qwen05b",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "t7",
+  "channel": "P1-nomem+pcie",
+  "win": 0.5,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/pcie_suite/pairs/gpt2_qwen05b",
+  "tag": null
+ },
+ "classes": [
+  "gpt2",
+  "qwen05b"
+ ],
+ "balacc": 1.0,
+ "macro_f1": 1.0,
+ "run_balacc": 1.0,
+ "n_windows": 480,
+ "n_runs": 30,
+ "n_feats": 175,
+ "per_class_recall": {
+  "gpt2": 1.0,
+  "qwen05b": 1.0
+ },
+ "confusion": [
+  [
+   240,
+   0
+  ],
+  [
+   0,
+   240
+  ]
+ ],
+ "train_runs": 90,
+ "test_runs": 30,
+ "secs": 3.5265090465545654,
+ "ts": "2026-10-24T10:13:30"
+}

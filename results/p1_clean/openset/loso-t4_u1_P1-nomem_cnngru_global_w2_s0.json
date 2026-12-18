@@ -1,0 +1,91 @@
+{
+ "tag": "loso-t4_u1_P1-nomem_cnngru_global_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "t1,t2,t3,t4",
+  "test_session": "t4",
+  "unknown_split": 1,
+  "unknown": null,
+  "channel": "P1-nomem",
+  "model": "cnngru",
+  "norm": "global",
+  "win": 2.0,
+  "supcon": 0.0,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "fur": 0.05,
+  "knn": 10,
+  "mcd": 0,
+  "ensemble": 1,
+  "seed": 0,
+  "no_aug": true,
+  "out": "results/p1_clean/openset",
+  "tag": null
+ },
+ "known": [
+  "bert_base",
+  "gpt2",
+  "idle",
+  "mobilenet_v3",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vit_b16"
+ ],
+ "unknown": [
+  "distilbert",
+  "qwen05b",
+  "vgg16",
+  "inthash"
+ ],
+ "scores": {
+  "rf_msp": {
+   "auroc": 0.8402759740259741,
+   "auroc_run": 0.8363636363636365,
+   "open_f1": 0.8914283092273517,
+   "closed_balacc": 0.985,
+   "thr": 0.2545416666666668
+  },
+  "nn_msp": {
+   "auroc": 0.9102516233766234,
+   "auroc_run": 0.9075324675324675,
+   "open_f1": 0.9192480794860032,
+   "closed_balacc": 0.99,
+   "thr": 0.07351477444171906
+  },
+  "nn_energy": {
+   "auroc": 0.8587337662337662,
+   "auroc_run": 0.857922077922078,
+   "open_f1": 0.9019087091705092,
+   "closed_balacc": 0.99,
+   "thr": -4.217968940734863
+  },
+  "nn_knn": {
+   "auroc": 0.9152191558441559,
+   "auroc_run": 0.9155844155844156,
+   "open_f1": 0.9381005197589299,
+   "closed_balacc": 0.99,
+   "thr": 0.021371513605117798
+  },
+  "nn_dist": {
+   "auroc": 0.7759415584415585,
+   "auroc_run": 0.7764935064935066,
+   "open_f1": 0.7762013772611215,
+   "closed_balacc": 0.975,
+   "thr": 0.35208168625831604
+  }
+ },
+ "best_val_balacc": 1.0,
+ "n_test_windows": 780,
+ "n_unknown_windows": 220,
+ "secs": 25.970401287078857,
+ "ts": "2026-10-23T13:06:57"
+}

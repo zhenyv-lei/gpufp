@@ -1,0 +1,48 @@
+{
+ "tag": "loso-t8_P1-nomem+pcie_rf_global_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "t5,t6,t7,t8",
+  "classes": "resnet50,resnext50",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "t8",
+  "channel": "P1-nomem+pcie",
+  "win": 2.0,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/pcie_suite/pairs/resnet50_resnext50",
+  "tag": null
+ },
+ "classes": [
+  "resnet50",
+  "resnext50"
+ ],
+ "balacc": 1.0,
+ "macro_f1": 1.0,
+ "run_balacc": 1.0,
+ "n_windows": 120,
+ "n_runs": 30,
+ "n_feats": 175,
+ "per_class_recall": {
+  "resnet50": 1.0,
+  "resnext50": 1.0
+ },
+ "confusion": [
+  [
+   60,
+   0
+  ],
+  [
+   0,
+   60
+  ]
+ ],
+ "train_runs": 90,
+ "test_runs": 30,
+ "secs": 1.0593302249908447,
+ "ts": "2026-10-24T10:24:57"
+}

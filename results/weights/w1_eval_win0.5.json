@@ -1,0 +1,100 @@
+{
+ "win_s": 0.5,
+ "perms": 50,
+ "rungs": {
+  "resnet50_weights": {
+   "pair": [
+    "data/w1/resnet50__16",
+    "data/w1/resnet50_pre__16"
+   ],
+   "runs": [
+    15,
+    15
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 0.6270833333333333,
+     "p_perm": 0.13725490196078433,
+     "n_windows": 480,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 0.6166666666666667,
+     "p_perm": 0.19607843137254902,
+     "n_windows": 480,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 0.4833333333333333,
+     "p_perm": 0.49019607843137253,
+     "n_windows": 480,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": -0.14375000000000004
+  },
+  "bert_weights": {
+   "pair": [
+    "data/w1/bert_base__16",
+    "data/w1/bert_base_pre__16"
+   ],
+   "runs": [
+    15,
+    15
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 0.42500000000000004,
+     "p_perm": 0.7254901960784313,
+     "n_windows": 480,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 0.42500000000000004,
+     "p_perm": 0.7450980392156863,
+     "n_windows": 480,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 0.8500000000000001,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 480,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": 0.42500000000000004
+  },
+  "control_resnet_vs_bert": {
+   "pair": [
+    "data/w1/resnet50__16",
+    "data/w1/bert_base__16"
+   ],
+   "runs": [
+    15,
+    15
+   ],
+   "channels": {
+    "P1": {
+     "balacc": 1.0,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 480,
+     "n_feats": 150
+    },
+    "P1-nomem": {
+     "balacc": 1.0,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 480,
+     "n_feats": 125
+    },
+    "P2": {
+     "balacc": 1.0,
+     "p_perm": 0.0196078431372549,
+     "n_windows": 480,
+     "n_feats": 25
+    }
+   },
+   "margin_P2_minus_P1": 0.0
+  }
+ },
+ "gate_pass": null
+}

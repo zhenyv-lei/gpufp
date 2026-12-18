@@ -1,0 +1,48 @@
+{
+ "tag": "within-f4_P2_rf_global_w8_s0",
+ "args": {
+  "root": "data",
+  "sessions": "w1",
+  "classes": "resnet50,resnet50_pre",
+  "split": "within",
+  "folds": 5,
+  "fold": 4,
+  "test_session": null,
+  "channel": "P2",
+  "win": 8.0,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/weights/resnet50_resnet50_pre",
+  "tag": null
+ },
+ "classes": [
+  "resnet50",
+  "resnet50_pre"
+ ],
+ "balacc": 0.16666666666666666,
+ "macro_f1": 0.14285714285714285,
+ "run_balacc": 0.16666666666666666,
+ "n_windows": 6,
+ "n_runs": 6,
+ "n_feats": 50,
+ "per_class_recall": {
+  "resnet50": 0.3333333333333333,
+  "resnet50_pre": 0.0
+ },
+ "confusion": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   0
+  ]
+ ],
+ "train_runs": 24,
+ "test_runs": 6,
+ "secs": 0.24924945831298828,
+ "ts": "2026-10-21T18:38:44"
+}

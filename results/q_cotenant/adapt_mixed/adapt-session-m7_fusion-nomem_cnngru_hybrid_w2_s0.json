@@ -1,0 +1,112 @@
+{
+ "tag": "adapt-session-m7_fusion-nomem_cnngru_hybrid_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10,m3,m5,m7",
+  "test_session": "m7",
+  "mode": "session",
+  "unknown_split": 1,
+  "channel": "fusion-nomem",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 2.0,
+  "ks": "0,1,2",
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "ft_epochs": 30,
+  "seed": 0,
+  "no_aug": false,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "out": "results/q_cotenant/adapt_mixed",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "known": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "unknown": [],
+ "base_val_balacc": 0.9928571428571429,
+ "test_runs": 89,
+ "results": [
+  {
+   "k": 0,
+   "none": {
+    "balacc": 0.09693877551020409,
+    "balacc_run": 0.10204081632653061
+   }
+  },
+  {
+   "k": 1,
+   "none": {
+    "balacc": 0.09693877551020409,
+    "balacc_run": 0.10204081632653061
+   },
+   "proto": {
+    "balacc": 0.3954081632653061,
+    "balacc_run": 0.4183673469387755
+   },
+   "head": {
+    "balacc": 0.4770408163265306,
+    "balacc_run": 0.5
+   },
+   "full": {
+    "balacc": 0.42857142857142855,
+    "balacc_run": 0.4183673469387754
+   }
+  },
+  {
+   "k": 2,
+   "none": {
+    "balacc": 0.09693877551020409,
+    "balacc_run": 0.10204081632653061
+   },
+   "proto": {
+    "balacc": 0.4311224489795919,
+    "balacc_run": 0.42857142857142866
+   },
+   "head": {
+    "balacc": 0.4846938775510204,
+    "balacc_run": 0.5306122448979592
+   },
+   "full": {
+    "balacc": 0.4948979591836734,
+    "balacc_run": 0.4795918367346939
+   }
+  }
+ ],
+ "secs": 523.8201723098755,
+ "ts": "2026-10-26T09:18:52"
+}

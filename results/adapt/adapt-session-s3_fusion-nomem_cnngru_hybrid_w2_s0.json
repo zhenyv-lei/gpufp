@@ -1,0 +1,147 @@
+{
+ "tag": "adapt-session-s3_fusion-nomem_cnngru_hybrid_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3,s4",
+  "test_session": "s3",
+  "mode": "session",
+  "unknown_split": 1,
+  "channel": "fusion-nomem",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 2.0,
+  "ks": "0,1,2,3,5",
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "ft_epochs": 30,
+  "seed": 0,
+  "out": "results/adapt",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "known": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "unknown": [],
+ "base_val_balacc": 1.0,
+ "test_runs": 125,
+ "results": [
+  {
+   "k": 0,
+   "none": {
+    "balacc": 0.9923076923076923,
+    "balacc_run": 1.0
+   }
+  },
+  {
+   "k": 1,
+   "none": {
+    "balacc": 0.9923076923076923,
+    "balacc_run": 1.0
+   },
+   "proto": {
+    "balacc": 0.9923076923076923,
+    "balacc_run": 1.0
+   },
+   "head": {
+    "balacc": 0.9903846153846154,
+    "balacc_run": 0.9923076923076923
+   },
+   "full": {
+    "balacc": 0.9923076923076923,
+    "balacc_run": 1.0
+   }
+  },
+  {
+   "k": 2,
+   "none": {
+    "balacc": 0.9923076923076923,
+    "balacc_run": 1.0
+   },
+   "proto": {
+    "balacc": 0.9942307692307693,
+    "balacc_run": 1.0
+   },
+   "head": {
+    "balacc": 0.9961538461538461,
+    "balacc_run": 1.0
+   },
+   "full": {
+    "balacc": 1.0,
+    "balacc_run": 1.0
+   }
+  },
+  {
+   "k": 3,
+   "none": {
+    "balacc": 0.9923076923076923,
+    "balacc_run": 1.0
+   },
+   "proto": {
+    "balacc": 0.9961538461538461,
+    "balacc_run": 1.0
+   },
+   "head": {
+    "balacc": 0.9961538461538461,
+    "balacc_run": 1.0
+   },
+   "full": {
+    "balacc": 0.9980769230769231,
+    "balacc_run": 1.0
+   }
+  },
+  {
+   "k": 5,
+   "none": {
+    "balacc": 0.9923076923076923,
+    "balacc_run": 1.0
+   },
+   "proto": {
+    "balacc": 0.9961538461538461,
+    "balacc_run": 1.0
+   },
+   "head": {
+    "balacc": 0.9961538461538461,
+    "balacc_run": 1.0
+   },
+   "full": {
+    "balacc": 0.9961538461538461,
+    "balacc_run": 1.0
+   }
+  }
+ ],
+ "secs": 146.11899852752686,
+ "ts": "2026-10-21T20:51:14"
+}

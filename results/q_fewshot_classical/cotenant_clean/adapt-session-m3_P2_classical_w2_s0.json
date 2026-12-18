@@ -1,0 +1,112 @@
+{
+ "tag": "adapt-session-m3_P2_classical_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10,m3",
+  "test_session": "m3",
+  "mode": "session",
+  "unknown_split": 1,
+  "channel": "P2",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 2.0,
+  "ks": "0,1,2",
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "ft_epochs": 30,
+  "seed": 0,
+  "no_aug": false,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "no_nn": true,
+  "out": "results/q_fewshot_classical/cotenant_clean",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "known": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "unknown": [],
+ "test_runs": 89,
+ "results": [
+  {
+   "k": 0,
+   "rf_base": {
+    "balacc": 0.9668367346938777,
+    "balacc_run": 0.9693877551020408
+   }
+  },
+  {
+   "k": 1,
+   "rf_base": {
+    "balacc": 0.9668367346938777,
+    "balacc_run": 0.9693877551020408
+   },
+   "rf_pool": {
+    "balacc": 0.9617346938775511,
+    "balacc_run": 0.9591836734693878
+   },
+   "rf_pool_w": {
+    "balacc": 0.9668367346938777,
+    "balacc_run": 0.979591836734694
+   },
+   "rf_sup": {
+    "balacc": 0.625,
+    "balacc_run": 0.6326530612244898
+   }
+  },
+  {
+   "k": 2,
+   "rf_base": {
+    "balacc": 0.9668367346938777,
+    "balacc_run": 0.9693877551020408
+   },
+   "rf_pool": {
+    "balacc": 0.9642857142857143,
+    "balacc_run": 0.9693877551020408
+   },
+   "rf_pool_w": {
+    "balacc": 0.9591836734693878,
+    "balacc_run": 0.9591836734693878
+   },
+   "rf_sup": {
+    "balacc": 0.7474489795918366,
+    "balacc_run": 0.7551020408163265
+   }
+  }
+ ],
+ "secs": 7.818209648132324,
+ "ts": "2026-10-26T23:20:17"
+}

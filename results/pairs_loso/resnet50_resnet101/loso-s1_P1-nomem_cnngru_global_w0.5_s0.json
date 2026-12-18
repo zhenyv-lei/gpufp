@@ -1,0 +1,214 @@
+{
+ "balacc": 0.8333333333333333,
+ "macro_f1": 0.8324928896721397,
+ "n_windows": 480,
+ "per_class_recall": {
+  "resnet101": 0.9041666666666667,
+  "resnet50": 0.7625
+ },
+ "confusion": [
+  [
+   217,
+   23
+  ],
+  [
+   57,
+   183
+  ]
+ ],
+ "run_balacc": 0.8666666666666667,
+ "n_runs": 30,
+ "tag": "loso-s1_P1-nomem_cnngru_global_w0.5_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3",
+  "classes": "resnet50,resnet101",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s1",
+  "channel": "P1-nomem",
+  "model": "cnngru",
+  "win": 0.5,
+  "epochs": 150,
+  "patience": 30,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "crops": 32,
+  "no_aug": false,
+  "norm": "global",
+  "seed": 0,
+  "out": "results/pairs_loso/resnet50_resnet101",
+  "tag": null
+ },
+ "classes": [
+  "resnet101",
+  "resnet50"
+ ],
+ "n_params": 172994,
+ "best_val_balacc": 0.859375,
+ "epochs_run": 31,
+ "curve": [
+  {
+   "epoch": 0,
+   "train_loss": 0.4150279524425666,
+   "val_balacc": 0.859375
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.3511787069340547,
+   "val_balacc": 0.7604166666666667
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.33290200928846997,
+   "val_balacc": 0.7604166666666667
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.32852502539753914,
+   "val_balacc": 0.7552083333333334
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.3276218610505263,
+   "val_balacc": 0.7604166666666667
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.33582786719004315,
+   "val_balacc": 0.7604166666666667
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.3115857702990373,
+   "val_balacc": 0.75
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.3206652067601681,
+   "val_balacc": 0.7395833333333334
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.3083218112587929,
+   "val_balacc": 0.75
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.29939246239761513,
+   "val_balacc": 0.78125
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.32085393369197845,
+   "val_balacc": 0.8072916666666667
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.30003809183835983,
+   "val_balacc": 0.7864583333333333
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.29028294794261456,
+   "val_balacc": 0.7604166666666667
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.31881319048504037,
+   "val_balacc": 0.734375
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.3002769003311793,
+   "val_balacc": 0.75
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.3039550855755806,
+   "val_balacc": 0.7864583333333334
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.30563904469211894,
+   "val_balacc": 0.7552083333333334
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.30355361600716907,
+   "val_balacc": 0.78125
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.2952873806158702,
+   "val_balacc": 0.765625
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.2942326969156663,
+   "val_balacc": 0.7864583333333333
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.30228371173143387,
+   "val_balacc": 0.8072916666666666
+  },
+  {
+   "epoch": 21,
+   "train_loss": 0.3077057432383299,
+   "val_balacc": 0.765625
+  },
+  {
+   "epoch": 22,
+   "train_loss": 0.308425635099411,
+   "val_balacc": 0.7760416666666667
+  },
+  {
+   "epoch": 23,
+   "train_loss": 0.30436816687385243,
+   "val_balacc": 0.8072916666666666
+  },
+  {
+   "epoch": 24,
+   "train_loss": 0.30341031588613987,
+   "val_balacc": 0.8072916666666667
+  },
+  {
+   "epoch": 25,
+   "train_loss": 0.29444868365923565,
+   "val_balacc": 0.8125
+  },
+  {
+   "epoch": 26,
+   "train_loss": 0.308199539159735,
+   "val_balacc": 0.7916666666666667
+  },
+  {
+   "epoch": 27,
+   "train_loss": 0.30299315974116325,
+   "val_balacc": 0.7916666666666667
+  },
+  {
+   "epoch": 28,
+   "train_loss": 0.2972158355017503,
+   "val_balacc": 0.75
+  },
+  {
+   "epoch": 29,
+   "train_loss": 0.30057261511683464,
+   "val_balacc": 0.78125
+  },
+  {
+   "epoch": 30,
+   "train_loss": 0.27899669483304024,
+   "val_balacc": 0.7864583333333334
+  }
+ ],
+ "train_runs": 48,
+ "val_runs": 12,
+ "test_runs": 30,
+ "secs": 2.6060779094696045,
+ "ts": "2026-10-21T13:32:30"
+}

@@ -1,0 +1,48 @@
+{
+ "tag": "loso-s3_P1-nomem_rf_global_w1_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3",
+  "classes": "resnet50,resnet101",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s3",
+  "channel": "P1-nomem",
+  "win": 1.0,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/pairs_loso/resnet50_resnet101",
+  "tag": null
+ },
+ "classes": [
+  "resnet101",
+  "resnet50"
+ ],
+ "balacc": 0.9458333333333333,
+ "macro_f1": 0.945719306181388,
+ "run_balacc": 0.9666666666666667,
+ "n_windows": 240,
+ "n_runs": 30,
+ "n_feats": 125,
+ "per_class_recall": {
+  "resnet101": 0.9,
+  "resnet50": 0.9916666666666667
+ },
+ "confusion": [
+  [
+   108,
+   12
+  ],
+  [
+   1,
+   119
+  ]
+ ],
+ "train_runs": 60,
+ "test_runs": 30,
+ "secs": 1.0121803283691406,
+ "ts": "2026-10-21T13:38:11"
+}

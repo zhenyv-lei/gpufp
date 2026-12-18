@@ -1,0 +1,57 @@
+{
+ "tag": "loso-s12_P2_rf_global_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s11,s12,s13",
+  "classes": "render_game,render_raymarch,render_particles",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s12",
+  "channel": "P2",
+  "win": 2.0,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/q_render/render3",
+  "tag": null
+ },
+ "classes": [
+  "render_game",
+  "render_particles",
+  "render_raymarch"
+ ],
+ "balacc": 1.0,
+ "macro_f1": 1.0,
+ "run_balacc": 1.0,
+ "n_windows": 144,
+ "n_runs": 36,
+ "n_feats": 50,
+ "per_class_recall": {
+  "render_game": 1.0,
+  "render_particles": 1.0,
+  "render_raymarch": 1.0
+ },
+ "confusion": [
+  [
+   48,
+   0,
+   0
+  ],
+  [
+   0,
+   48,
+   0
+  ],
+  [
+   0,
+   0,
+   48
+  ]
+ ],
+ "train_runs": 72,
+ "test_runs": 36,
+ "secs": 0.8549764156341553,
+ "ts": "2026-10-26T18:51:27"
+}

@@ -1,0 +1,108 @@
+{
+ "tag": "loso-s3_u3_P2_classical_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3,s4",
+  "test_session": "s3",
+  "unknown_split": 3,
+  "unknown": null,
+  "unknown_sessions": null,
+  "channel": "P2",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 2.0,
+  "supcon": 0.0,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "fur": 0.05,
+  "knn": 10,
+  "mcd": 20,
+  "ensemble": 1,
+  "subclass": false,
+  "oe_sessions": null,
+  "oe_w": 0.5,
+  "no_nn": true,
+  "seed": 0,
+  "no_aug": false,
+  "out": "results/q_openset_classical/near",
+  "tag": null
+ },
+ "known": [
+  "distilbert",
+  "gpt2",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16"
+ ],
+ "unknown": [
+  "resnet101",
+  "bert_base",
+  "vit_b16",
+  "idle"
+ ],
+ "scores": {
+  "rf_msp": {
+   "auroc": 0.9300560344827586,
+   "auroc_run": 0.9532413793103448,
+   "open_f1": 0.9288404933218245,
+   "closed_balacc": 0.9983333333333334,
+   "thr": 0.13461904761904758,
+   "unknown_reject_rate": 0.745,
+   "known_accept_rate": 0.9517241379310345,
+   "per_class_reject": {
+    "bert_base": 0.23333333333333334,
+    "idle": 0.75,
+    "resnet101": 1.0,
+    "vit_b16": 1.0
+   },
+   "unknown_reject_rate_run": 0.82
+  },
+  "feat_knn": {
+   "auroc": 0.9409137931034482,
+   "auroc_run": 0.9562758620689655,
+   "open_f1": 0.9147470815545774,
+   "closed_balacc": 0.9983333333333334,
+   "thr": 2.599456657915356,
+   "unknown_reject_rate": 0.73,
+   "known_accept_rate": 0.9431034482758621,
+   "per_class_reject": {
+    "bert_base": 0.48333333333333334,
+    "idle": 1.0,
+    "resnet101": 0.8166666666666667,
+    "vit_b16": 0.8
+   },
+   "unknown_reject_rate_run": 0.74
+  },
+  "iforest": {
+   "auroc": 0.5877758620689654,
+   "auroc_run": 0.5990344827586207,
+   "open_f1": 0.7543469704520988,
+   "closed_balacc": 0.9983333333333334,
+   "thr": 0.5926376966520589,
+   "unknown_reject_rate": 0.025,
+   "known_accept_rate": 0.9534482758620689,
+   "per_class_reject": {
+    "bert_base": 0.0,
+    "idle": 0.25,
+    "resnet101": 0.0,
+    "vit_b16": 0.0
+   },
+   "unknown_reject_rate_run": 0.0
+  }
+ },
+ "n_test_windows": 780,
+ "n_unknown_windows": 200,
+ "secs": 4.107266426086426,
+ "ts": "2026-10-26T23:12:57"
+}

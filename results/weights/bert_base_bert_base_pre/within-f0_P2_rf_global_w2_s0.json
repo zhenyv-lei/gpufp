@@ -1,0 +1,48 @@
+{
+ "tag": "within-f0_P2_rf_global_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "w1",
+  "classes": "bert_base,bert_base_pre",
+  "split": "within",
+  "folds": 5,
+  "fold": 0,
+  "test_session": null,
+  "channel": "P2",
+  "win": 2.0,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/weights/bert_base_bert_base_pre",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "bert_base_pre"
+ ],
+ "balacc": 0.625,
+ "macro_f1": 0.6243478260869566,
+ "run_balacc": 0.8333333333333333,
+ "n_windows": 24,
+ "n_runs": 6,
+ "n_feats": 50,
+ "per_class_recall": {
+  "bert_base": 0.5833333333333334,
+  "bert_base_pre": 0.6666666666666666
+ },
+ "confusion": [
+  [
+   7,
+   5
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "train_runs": 24,
+ "test_runs": 6,
+ "secs": 0.3359494209289551,
+ "ts": "2026-10-21T18:39:01"
+}

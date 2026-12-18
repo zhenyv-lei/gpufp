@@ -1,0 +1,152 @@
+{
+ "tag": "adapt-enrol-u3-t8_P1-nomem_cnngru_global_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "t5,t6,t7,t8",
+  "test_session": "t8",
+  "mode": "enrol",
+  "unknown_split": 3,
+  "channel": "P1-nomem",
+  "model": "cnngru",
+  "norm": "global",
+  "win": 2.0,
+  "ks": "0,1,2,3,5",
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "ft_epochs": 30,
+  "seed": 0,
+  "no_aug": true,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "out": "results/pcie_suite/enrol",
+  "tag": null
+ },
+ "classes": [
+  "distilbert",
+  "gpt2",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "resnet101",
+  "bert_base",
+  "vit_b16",
+  "idle"
+ ],
+ "known": [
+  "distilbert",
+  "gpt2",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16"
+ ],
+ "unknown": [
+  "resnet101",
+  "bert_base",
+  "vit_b16",
+  "idle"
+ ],
+ "base_val_balacc": 0.9972222222222221,
+ "test_runs": 125,
+ "results": [
+  {
+   "k": 1,
+   "proto_train": {
+    "balacc": 0.7961538461538461,
+    "balacc_run": 0.8076923076923078,
+    "known_recall": 0.8699999999999999,
+    "unknown_recall": 0.5499999999999999
+   },
+   "proto_support": {
+    "balacc": 0.7846153846153847,
+    "balacc_run": 0.7846153846153847,
+    "known_recall": 0.86,
+    "unknown_recall": 0.5333333333333333
+   },
+   "head_ext": {
+    "balacc": 0.8269230769230771,
+    "balacc_run": 0.8307692307692308,
+    "known_recall": 0.915,
+    "unknown_recall": 0.5333333333333333
+   }
+  },
+  {
+   "k": 2,
+   "proto_train": {
+    "balacc": 0.8326923076923077,
+    "balacc_run": 0.8384615384615385,
+    "known_recall": 0.9400000000000001,
+    "unknown_recall": 0.47500000000000003
+   },
+   "proto_support": {
+    "balacc": 0.7903846153846152,
+    "balacc_run": 0.7846153846153847,
+    "known_recall": 0.8825,
+    "unknown_recall": 0.48333333333333334
+   },
+   "head_ext": {
+    "balacc": 0.8519230769230769,
+    "balacc_run": 0.8461538461538461,
+    "known_recall": 0.8949999999999999,
+    "unknown_recall": 0.7083333333333334
+   }
+  },
+  {
+   "k": 3,
+   "proto_train": {
+    "balacc": 0.8442307692307692,
+    "balacc_run": 0.8538461538461538,
+    "known_recall": 0.9400000000000001,
+    "unknown_recall": 0.525
+   },
+   "proto_support": {
+    "balacc": 0.8442307692307692,
+    "balacc_run": 0.8461538461538461,
+    "known_recall": 0.9475,
+    "unknown_recall": 0.5
+   },
+   "head_ext": {
+    "balacc": 0.9423076923076923,
+    "balacc_run": 0.9384615384615386,
+    "known_recall": 0.99,
+    "unknown_recall": 0.7833333333333333
+   }
+  },
+  {
+   "k": 5,
+   "proto_train": {
+    "balacc": 0.8346153846153845,
+    "balacc_run": 0.8384615384615385,
+    "known_recall": 0.9400000000000001,
+    "unknown_recall": 0.48333333333333334
+   },
+   "proto_support": {
+    "balacc": 0.8269230769230769,
+    "balacc_run": 0.8230769230769232,
+    "known_recall": 0.93,
+    "unknown_recall": 0.48333333333333334
+   },
+   "head_ext": {
+    "balacc": 0.9173076923076923,
+    "balacc_run": 0.9307692307692308,
+    "known_recall": 0.9375,
+    "unknown_recall": 0.85
+   }
+  }
+ ],
+ "secs": 14.466545820236206,
+ "ts": "2026-10-24T10:21:07"
+}

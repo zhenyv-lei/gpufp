@@ -1,0 +1,48 @@
+{
+ "tag": "loso-s1_P1-nomem_rf_global_w0.1_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3",
+  "classes": "bert_base,distilbert",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s1",
+  "channel": "P1-nomem",
+  "win": 0.1,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/pairs_loso/bert_base_distilbert",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert"
+ ],
+ "balacc": 0.8233333333333334,
+ "macro_f1": 0.8227642095172276,
+ "run_balacc": 0.9,
+ "n_windows": 2400,
+ "n_runs": 30,
+ "n_feats": 125,
+ "per_class_recall": {
+  "bert_base": 0.7666666666666667,
+  "distilbert": 0.88
+ },
+ "confusion": [
+  [
+   920,
+   280
+  ],
+  [
+   144,
+   1056
+  ]
+ ],
+ "train_runs": 60,
+ "test_runs": 30,
+ "secs": 3.9258737564086914,
+ "ts": "2026-10-21T13:20:08"
+}

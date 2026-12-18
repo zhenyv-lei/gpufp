@@ -1,0 +1,220 @@
+\begin{thebibliography}{31}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anwar et~al.(2023)Anwar, O'Brien~Weiss, Alves, and
+  Kundu]{anwar2023infernet}
+Raja~Hasnain Anwar, Jonah O'Brien~Weiss, Tiago Alves, and Sandip Kundu.
+\newblock {InferNet}: Exploiting aggregate {GPU} profiles as side-channel for
+  {DNN} architecture inference.
+\newblock \emph{arXiv preprint arXiv:2304.03388}, 2023.
+
+\bibitem[Breiman(2001)]{breiman2001random}
+Leo Breiman.
+\newblock Random forests.
+\newblock \emph{Machine Learning}, 45\penalty0 (1):\penalty0 5--32, 2001.
+
+\bibitem[Cho et~al.(2014)Cho, van Merri{\"e}nboer, Gulcehre, Bahdanau,
+  Bougares, Schwenk, and Bengio]{cho2014learning}
+Kyunghyun Cho, Bart van Merri{\"e}nboer, Caglar Gulcehre, Dzmitry Bahdanau,
+  Fethi Bougares, Holger Schwenk, and Yoshua Bengio.
+\newblock Learning phrase representations using {RNN} encoder--decoder for
+  statistical machine translation.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, 2014.
+
+\bibitem[Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova]{devlin2019bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock {BERT}: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock In \emph{Conference of the North American Chapter of the Association
+  for Computational Linguistics (NAACL)}, 2019.
+
+\bibitem[Donahue et~al.(2015)Donahue, Hendricks, Guadarrama, Rohrbach,
+  Venugopalan, Saenko, and Darrell]{donahue2015long}
+Jeff Donahue, Lisa~Anne Hendricks, Sergio Guadarrama, Marcus Rohrbach,
+  Subhashini Venugopalan, Kate Saenko, and Trevor Darrell.
+\newblock Long-term recurrent convolutional networks for visual recognition and
+  description.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, 2015.
+
+\bibitem[Dutta et~al.(2023)Dutta, Naghibijouybari, Gupta, Abu-Ghazaleh,
+  Marquez, and Barker]{dutta2023spy}
+Sankha~Baran Dutta, Hoda Naghibijouybari, Arjun Gupta, Nael Abu-Ghazaleh,
+  Andres Marquez, and Kevin Barker.
+\newblock Spy in the {GPU}-box: Covert and side channel attacks on multi-{GPU}
+  systems.
+\newblock In \emph{International Symposium on Computer Architecture (ISCA)},
+  2023.
+
+\bibitem[Gao et~al.(2024)Gao, Qiu, Zhang, Wang, Ma, Abuadbba, Xue, Fu, and
+  Nepal]{gao2024deeptheft}
+Yansong Gao, Huming Qiu, Zhi Zhang, Binghui Wang, Hua Ma, Alsharif Abuadbba,
+  Minhui Xue, Anmin Fu, and Surya Nepal.
+\newblock {DeepTheft}: Stealing {DNN} model architectures through power side
+  channel.
+\newblock In \emph{IEEE Symposium on Security and Privacy (S\&P)}, 2024.
+
+\bibitem[Giner et~al.(2024)Giner, Czerny, Gruber, Rauscher, Kogler,
+  De~Almeida~Braga, and Gruss]{giner2024generic}
+Lukas Giner, Roland Czerny, Christoph Gruber, Fabian Rauscher, Andreas Kogler,
+  Daniel De~Almeida~Braga, and Daniel Gruss.
+\newblock Generic and automated drive-by {GPU} cache attacks from the browser.
+\newblock In \emph{ACM Asia Conference on Computer and Communications Security
+  (AsiaCCS)}, 2024.
+
+\bibitem[Gu et~al.(2026)Gu, Levine, Zhang, Sorensen, and Guo]{gu2026behind}
+Cheng Gu, Reese Levine, Zhenkai Zhang, Tyler Sorensen, and Yanan Guo.
+\newblock {Behind Bars}: A side-channel attack on {NVIDIA} {MIG} cache
+  partitioning using memory barriers.
+\newblock In \emph{USENIX Security Symposium}, 2026.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016deep}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, 2016.
+
+\bibitem[Hendrycks \& Gimpel(2017)Hendrycks and Gimpel]{hendrycks2017baseline}
+Dan Hendrycks and Kevin Gimpel.
+\newblock A baseline for detecting misclassified and out-of-distribution
+  examples in neural networks.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
+
+\bibitem[Hendrycks et~al.(2019)Hendrycks, Mazeika, and
+  Dietterich]{hendrycks2019deep}
+Dan Hendrycks, Mantas Mazeika, and Thomas Dietterich.
+\newblock Deep anomaly detection with outlier exposure.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Hu et~al.(2020)Hu, Liang, Li, Deng, Zuo, Ji, Xie, Ding, Liu, Sherwood,
+  and Xie]{hu2020deepsniffer}
+Xing Hu, Ling Liang, Shuangchen Li, Lei Deng, Pengfei Zuo, Yu~Ji, Xinfeng Xie,
+  Yufei Ding, Chang Liu, Timothy Sherwood, and Yuan Xie.
+\newblock {DeepSniffer}: A {DNN} model extraction framework based on learning
+  architectural hints.
+\newblock In \emph{International Conference on Architectural Support for
+  Programming Languages and Operating Systems (ASPLOS)}, 2020.
+
+\bibitem[Khosla et~al.(2020)Khosla, Teterwak, Wang, Sarna, Tian, Isola,
+  Maschinot, Liu, and Krishnan]{khosla2020supervised}
+Prannay Khosla, Piotr Teterwak, Chen Wang, Aaron Sarna, Yonglong Tian, Phillip
+  Isola, Aaron Maschinot, Ce~Liu, and Dilip Krishnan.
+\newblock Supervised contrastive learning.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2020.
+
+\bibitem[Lakshminarayanan et~al.(2017)Lakshminarayanan, Pritzel, and
+  Blundell]{lakshminarayanan2017simple}
+Balaji Lakshminarayanan, Alexander Pritzel, and Charles Blundell.
+\newblock Simple and scalable predictive uncertainty estimation using deep
+  ensembles.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Liu et~al.(2015)Liu, Yarom, Ge, Heiser, and Lee]{liu2015last}
+Fangfei Liu, Yuval Yarom, Qian Ge, Gernot Heiser, and Ruby~B. Lee.
+\newblock Last-level cache side-channel attacks are practical.
+\newblock In \emph{IEEE Symposium on Security and Privacy (S\&P)}, 2015.
+
+\bibitem[Liu et~al.(2008)Liu, Ting, and Zhou]{liu2008isolation}
+Fei~Tony Liu, Kai~Ming Ting, and Zhi-Hua Zhou.
+\newblock Isolation forest.
+\newblock In \emph{IEEE International Conference on Data Mining (ICDM)}, pp.\
+  413--422, 2008.
+
+\bibitem[Liu et~al.(2020)Liu, Wang, Owens, and Li]{liu2020energy}
+Weitang Liu, Xiaoyun Wang, John~D. Owens, and Yixuan Li.
+\newblock Energy-based out-of-distribution detection.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2020.
+
+\bibitem[Loshchilov \& Hutter(2019)Loshchilov and
+  Hutter]{loshchilov2019decoupled}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+
+\bibitem[Monfared et~al.(2026)Monfared, Ganji, Holcomb, and
+  Tajik]{monfared2026timing}
+Saleh~K. Monfared, Fatemeh Ganji, Dan Holcomb, and Shahin Tajik.
+\newblock Timing and memory telemetry on {GPU}s for {AI} governance.
+\newblock \emph{arXiv preprint arXiv:2602.09369}, 2026.
+
+\bibitem[Naghibijouybari et~al.(2018)Naghibijouybari, Neupane, Qian, and
+  Abu-Ghazaleh]{naghibijouybari2018rendered}
+Hoda Naghibijouybari, Ajaya Neupane, Zhiyun Qian, and Nael Abu-Ghazaleh.
+\newblock Rendered insecure: {GPU} side channel attacks are practical.
+\newblock In \emph{ACM SIGSAC Conference on Computer and Communications
+  Security (CCS)}, 2018.
+
+\bibitem[Osvik et~al.(2006)Osvik, Shamir, and Tromer]{osvik2006cache}
+Dag~Arne Osvik, Adi Shamir, and Eran Tromer.
+\newblock Cache attacks and countermeasures: The case of {AES}.
+\newblock In \emph{Topics in Cryptology -- CT-RSA}, 2006.
+
+\bibitem[Rahman \& Tajdari(2026)Rahman and Tajdari]{rahman2026detecting}
+Robi Rahman and Sabiha Tajdari.
+\newblock Detecting hidden {ML} training with zero-overhead telemetry.
+\newblock \emph{arXiv preprint arXiv:2606.19262}, 2026.
+
+\bibitem[Rimmer et~al.(2018)Rimmer, Preuveneers, Juarez, Van~Goethem, and
+  Joosen]{rimmer2018automated}
+Vera Rimmer, Davy Preuveneers, Marc Juarez, Tom Van~Goethem, and Wouter Joosen.
+\newblock Automated website fingerprinting through deep learning.
+\newblock In \emph{Network and Distributed System Security Symposium (NDSS)},
+  2018.
+
+\bibitem[Sanh et~al.(2019)Sanh, Debut, Chaumond, and Wolf]{sanh2019distilbert}
+Victor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf.
+\newblock {DistilBERT}, a distilled version of {BERT}: Smaller, faster, cheaper
+  and lighter.
+\newblock \emph{arXiv preprint arXiv:1910.01108}, 2019.
+
+\bibitem[Snell et~al.(2017)Snell, Swersky, and Zemel]{snell2017prototypical}
+Jake Snell, Kevin Swersky, and Richard~S. Zemel.
+\newblock Prototypical networks for few-shot learning.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Sun et~al.(2022)Sun, Ming, Zhu, and Li]{sun2022out}
+Yiyou Sun, Yifei Ming, Xiaojin Zhu, and Yixuan Li.
+\newblock Out-of-distribution detection with deep nearest neighbors.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2022.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2017.
+
+\bibitem[Wei et~al.(2020)Wei, Zhang, Zhou, Li, and Al~Faruque]{wei2020leaky}
+Junyi Wei, Yicheng Zhang, Zhe Zhou, Zhou Li, and Mohammad~Abdullah Al~Faruque.
+\newblock Leaky {DNN}: Stealing deep-learning model secret with {GPU}
+  context-switching side-channel.
+\newblock In \emph{IEEE/IFIP International Conference on Dependable Systems and
+  Networks (DSN)}, 2020.
+
+\bibitem[Zhang et~al.(2025)Zhang, Nazaraliyev, Dutta, Marquez, Barker, and
+  Abu-Ghazaleh]{zhang2025nvbleed}
+Yicheng Zhang, Ravan Nazaraliyev, Sankha~Baran Dutta, Andres Marquez, Kevin
+  Barker, and Nael Abu-Ghazaleh.
+\newblock {NVBleed}: Covert and side-channel attacks on {NVIDIA} multi-{GPU}
+  interconnect.
+\newblock \emph{arXiv preprint arXiv:2503.17847}, 2025.
+
+\bibitem[Zhang et~al.(2024)Zhang, Cai, Guo, Yao, and Gao]{zhang2024invalidate}
+Zhenkai Zhang, Kunbei Cai, Yanan Guo, Fan Yao, and Xing Gao.
+\newblock {Invalidate+Compare}: A timer-free {GPU} cache attack primitive.
+\newblock In \emph{USENIX Security Symposium}, 2024.
+
+\end{thebibliography}

@@ -1,0 +1,88 @@
+# Frozen collection + evaluation protocol  (Track A, 2026-10-21).  Session s1 was collected under exactly this protocol.
+# Any change to a "frozen" key starts a new dataset version; sessions of different versions are never pooled.
+version: 1
+frozen_on: 2026-10-21
+
+hardware:
+  gpu: NVIDIA GeForce RTX 4070 SUPER (AD104, 56 SMs, 48 MiB L2, 12 GB GDDR6X, 220 W power limit)
+  driver: 595.99.02
+  os: Ubuntu 24.04
+  display_attached: true          # => kernels are chunked at <= 1 s for the watchdog
+  isolation: MPS (nvidia-cuda-mps-control, pipe /tmp/nvidia-mps); victim and attacker are separate MPS client processes
+
+clocks:                            # frozen
+  sm_mhz: 1800                     # sudo nvidia-smi -lgc 1800,1800 ; collect.py refuses to start otherwise
+  mem_mhz: 10501                   # sudo nvidia-smi -lmc 10501,10501
+  rationale: 2505 MHz throttled ViT-B/16 and SGEMM at the 220 W cap (clock 1845-2100 MHz); 1800 MHz holds with >= 23 W margin
+  verify_with: clock_check.py 1800 15    # all six heavy configs must report min = med = max = 1800
+  unlocked_variant: optional later dataset (version "unlocked"); s1_dvfs2505 (2505 MHz, throttling) is kept as a DVFS stress test only
+
+workloads:                         # frozen: 14 classes x 39 configurations; class = identity label, cfg = nuisance (varied within class)
+  vision_fp32_224:                 # torchvision, random weights, eval, no_grad, cudnn.benchmark
+    resnet18: [8, 16, 32]
+    resnet50: [8, 16, 32]
+    resnet101: [8, 16, 32]
+    resnext50: [8, 16, 32]         # resnext50_32x4d
+    vgg16: [8, 16, 32]
+    mobilenet_v3: [8, 16, 32]      # mobilenet_v3_large
+    vit_b16: [8, 16, 32]
+  transformer_fp16_random_from_config:
+    bert_base: [8, 16, 32]         # encoder forward, seq 128
+    distilbert: [8, 16, 32]        # encoder forward, seq 128
+    gpt2: [8, 16, 32]              # greedy generate, prompt 64 -> 32 new tokens, KV cache
+    qwen05b: [8, 16, 32]           # Qwen2.5-0.5B config, same generation setting
+  non_dl:
+    sgemm: [2048, 4096, 8192]      # torch fp32 matmul N x N
+    inthash: [100, 400]            # integer-ALU hash-stress kernel, k-iterations per thread
+    idle: [0]
+  hard_pairs:                      # the difficulty-ladder cells reported individually
+    - [resnet50, resnet101]        # same family, depth
+    - [resnet50, resnext50]        # macro-matched (rung 3)
+    - [bert_base, distilbert]      # macro-matched transformer pair (added after s1)
+    - [gpt2, qwen05b]              # decoder pair
+  open_set_rotation:               # every class is collected; "unknown" is a role assigned at evaluation time, rotated over >= 3 splits
+    split_1: [distilbert, qwen05b, vgg16, inthash]        # near-known (distilbert~bert, qwen~gpt2) + far-known (vgg16, inthash)
+    split_2: [resnext50, gpt2, mobilenet_v3, sgemm]
+    split_3: [resnet101, bert_base, vit_b16, idle]
+
+run:                               # frozen
+  victim: victim.py <class> <cfg> <dur+1> --warmup 3      # warm-up 3 s after 3 sync'd iterations; prints steady_start
+  steady_capture_s: 8
+  prewarm: one discarded resnet50/16 run at session start (library loading never lands in data)
+  idle_calibration: 5 s probe run at session start, saved as idle_calib.npy
+  ordering: all 39 configs shuffled per repetition (seed derived from the session name), 5 repetitions per session
+
+channels:                          # frozen
+  phase1_telemetry:
+    api: NVML (nvidia-ml-py), device-global, polled from the attacker process
+    rate_hz: 50                    # native: power 50 Hz, utilization 5 Hz; 1 Hz regime is emulated by decimation at evaluation time
+    fields: [t_host, power_w, util_gpu, util_mem, mem_used_mib, sm_clk, mem_clk, temp_c]
+    model_inputs: [power_w, util_gpu, util_mem, mem_used_mib, sm_clk, temp_c]   # "P1-nomem" drops mem_used_mib
+  phase2_probe:
+    primary_dataset: single-probe P-L2 (dependent pointer chase, 16 MiB Sattolo cycle, 128 B lines, ld.global.cg, 1000 steps per record, %globaltimer)
+    record: [t_ns, l2_ps_per_step, fma_ns, dram_ps]       # only l2 is active in single-probe mode
+    model_inputs: 1 ms bins -> [mean latency ns, log1p(records per bin)]
+    secondary_dataset: rotating P-L2 / P-SM / P-DRAM (collect.py --mode rot), collected later under the same protocol; never mixed with the primary
+    invasiveness_bound_pct: 2      # measured 0.10-0.32 % (Step 0)
+
+sessions:                          # frozen
+  definition: one full pass of 39 configs x 5 repetitions (195 runs, ~47 min) under one clock lock, one cold start
+  telemetry_only_variant: collect.py --no-probe (sessions tN) — no MPS, no probe, collector never initialises CUDA; the clean Phase 1 setting (>= 1 session)
+  target: ">= 6 sessions separated by cold starts and, where practical, hours / times of day (different days preferred, not required)  =>  >= 30 runs per config, 90 per class"
+  cold_start: GPU idle >= 20 min at its idle-floor temperature (45 C at night, ~56 C daytime ambient), clock lock re-verified
+  post_checks: [session_check.py (all configs at the lock, 0 failures)]
+  storage: data/<session>/<class>__<cfg>/run_XXX.npz + session_meta.json + log.jsonl + idle_calib.npy
+
+evaluation:                        # frozen
+  grouping: windows of one run never straddle train / test (run-grouped); sessions are the leave-one-out unit
+  splits:
+    within_session: run-grouped 5-fold stratified by config -> reported only as the ceiling
+    leave_one_session_out: train on all other sessions, test on the held-out one -> the headline
+  windows_s: [0.1, 0.2, 0.5, 1.0, 2.0]      # the resolution curve is the primary comparison axis
+  telemetry_rates_hz: [50, 1]
+  baseline: hand-crafted statistics + RandomForest(300, balanced) on identical runs / splits / windows
+  models: [cnngru (ours), resnet1d, bigru, transformer, fusion]
+  metrics:
+    closed_world: [balanced_accuracy, macro_f1, run_level_balanced_accuracy]
+    open_set: [auroc_known_vs_unknown, open_set_f1]   # rotated over open_set_rotation splits
+    significance: run-level permutation test for pairwise rungs

@@ -1,0 +1,13 @@
+# Direct dependencies, pinned to the versions used for the paper (Python 3.12.3; NVIDIA driver 595.99.02, CUDA 13.0 on Linux).
+# torch pulls in its own CUDA 13 wheels; cupy-cuda12x brings CUDA 12 libraries (see "Known issues" in collect/README.md).
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.20.2
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+cupy-cuda12x==14.2.0
+nvidia-ml-py==13.615.71
+moderngl==5.13.0
+glcontext==3.1.0

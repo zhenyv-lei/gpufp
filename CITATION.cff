@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or the dataset, please cite the report below."
+title: "gpufp: fingerprinting GPU workloads from NVML telemetry and an L2-cache probe"
+type: software
+authors:
+  - family-names: Lei
+    given-names: Zhenyu
+  - family-names: Guo
+    given-names: Xinyi
+license: MIT
+repository-code: "https://github.com/zhenyv-lei/gpufp"
+url: "https://zhenyv-lei.github.io/gpu-workload-fingerprinting/"
+date-released: 2026-12-18
+preferred-citation:
+  type: report
+  title: "Who Is Running on My GPU? Learning Workload Fingerprints from Passive Telemetry and Active Probing"
+  authors:
+    - family-names: Lei
+      given-names: Zhenyu
+    - family-names: Guo
+      given-names: Xinyi
+  year: 2026
+  institution:
+    name: "University of Rochester"
+  notes: "CSC 445 Deep Learning final project"

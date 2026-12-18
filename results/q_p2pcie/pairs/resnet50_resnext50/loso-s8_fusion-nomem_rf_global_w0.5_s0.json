@@ -1,0 +1,48 @@
+{
+ "tag": "loso-s8_fusion-nomem_rf_global_w0.5_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10",
+  "classes": "resnet50,resnext50",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s8",
+  "channel": "fusion-nomem",
+  "win": 0.5,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/q_p2pcie/pairs/resnet50_resnext50",
+  "tag": null
+ },
+ "classes": [
+  "resnet50",
+  "resnext50"
+ ],
+ "balacc": 0.98125,
+ "macro_f1": 0.9812434058848813,
+ "run_balacc": 1.0,
+ "n_windows": 480,
+ "n_runs": 30,
+ "n_feats": 175,
+ "per_class_recall": {
+  "resnet50": 1.0,
+  "resnext50": 0.9625
+ },
+ "confusion": [
+  [
+   240,
+   0
+  ],
+  [
+   9,
+   231
+  ]
+ ],
+ "train_runs": 90,
+ "test_runs": 30,
+ "secs": 3.94455623626709,
+ "ts": "2026-10-25T13:21:30"
+}

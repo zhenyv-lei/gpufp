@@ -1,0 +1,214 @@
+{
+ "balacc": 0.96875,
+ "macro_f1": 0.9687390098081357,
+ "n_windows": 480,
+ "per_class_recall": {
+  "resnet50": 0.9875,
+  "resnext50": 0.95
+ },
+ "confusion": [
+  [
+   237,
+   3
+  ],
+  [
+   12,
+   228
+  ]
+ ],
+ "run_balacc": 0.9666666666666667,
+ "n_runs": 30,
+ "tag": "loso-s3_P1-nomem_cnngru_global_w0.5_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3",
+  "classes": "resnet50,resnext50",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s3",
+  "channel": "P1-nomem",
+  "model": "cnngru",
+  "win": 0.5,
+  "epochs": 150,
+  "patience": 30,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "crops": 32,
+  "no_aug": false,
+  "norm": "global",
+  "seed": 0,
+  "out": "results/pairs_loso/resnet50_resnext50",
+  "tag": null
+ },
+ "classes": [
+  "resnet50",
+  "resnext50"
+ ],
+ "n_params": 172994,
+ "best_val_balacc": 1.0,
+ "epochs_run": 31,
+ "curve": [
+  {
+   "epoch": 0,
+   "train_loss": 0.3061773255467415,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.2249369223912557,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.210512587800622,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.1926611109326283,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.20643503156801066,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.1987756590048472,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.20890189334750175,
+   "val_balacc": 0.9739583333333333
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.20500886191924414,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.18998938923080763,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.20805062850316366,
+   "val_balacc": 0.9739583333333333
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.2136228922754526,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.2075299279143413,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.18557346363862356,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.20130509324371815,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.2072027220080296,
+   "val_balacc": 0.9739583333333333
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.1889779418706894,
+   "val_balacc": 0.9739583333333333
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.22458832586805025,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.19629496025542417,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.18636518468459448,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.18363667155305544,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.2001753393560648,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 21,
+   "train_loss": 0.18133607196311155,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 22,
+   "train_loss": 0.18949130674203238,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 23,
+   "train_loss": 0.19635464685658613,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 24,
+   "train_loss": 0.18512429855763912,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 25,
+   "train_loss": 0.20330731136103472,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 26,
+   "train_loss": 0.2209443903217713,
+   "val_balacc": 0.984375
+  },
+  {
+   "epoch": 27,
+   "train_loss": 0.19412258453667164,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 28,
+   "train_loss": 0.1944373119622469,
+   "val_balacc": 0.9947916666666667
+  },
+  {
+   "epoch": 29,
+   "train_loss": 0.18830427092810473,
+   "val_balacc": 0.9739583333333333
+  },
+  {
+   "epoch": 30,
+   "train_loss": 0.19239400761822859,
+   "val_balacc": 0.9739583333333333
+  }
+ ],
+ "train_runs": 48,
+ "val_runs": 12,
+ "test_runs": 30,
+ "secs": 2.5818774700164795,
+ "ts": "2026-10-21T13:18:53"
+}

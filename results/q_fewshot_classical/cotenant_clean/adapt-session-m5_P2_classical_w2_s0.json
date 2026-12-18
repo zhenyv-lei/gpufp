@@ -1,0 +1,112 @@
+{
+ "tag": "adapt-session-m5_P2_classical_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10,m5",
+  "test_session": "m5",
+  "mode": "session",
+  "unknown_split": 1,
+  "channel": "P2",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 2.0,
+  "ks": "0,1,2",
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "ft_epochs": 30,
+  "seed": 0,
+  "no_aug": false,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "no_nn": true,
+  "out": "results/q_fewshot_classical/cotenant_clean",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "known": [
+  "bert_base",
+  "distilbert",
+  "gpt2",
+  "idle",
+  "inthash",
+  "mobilenet_v3",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "resnext50",
+  "sgemm",
+  "vgg16",
+  "vit_b16"
+ ],
+ "unknown": [],
+ "test_runs": 89,
+ "results": [
+  {
+   "k": 0,
+   "rf_base": {
+    "balacc": 0.17857142857142858,
+    "balacc_run": 0.1760204081632653
+   }
+  },
+  {
+   "k": 1,
+   "rf_base": {
+    "balacc": 0.17857142857142858,
+    "balacc_run": 0.1760204081632653
+   },
+   "rf_pool": {
+    "balacc": 0.5535714285714286,
+    "balacc_run": 0.6122448979591837
+   },
+   "rf_pool_w": {
+    "balacc": 0.5943877551020408,
+    "balacc_run": 0.6224489795918366
+   },
+   "rf_sup": {
+    "balacc": 0.5663265306122448,
+    "balacc_run": 0.5918367346938777
+   }
+  },
+  {
+   "k": 2,
+   "rf_base": {
+    "balacc": 0.17857142857142858,
+    "balacc_run": 0.1760204081632653
+   },
+   "rf_pool": {
+    "balacc": 0.6479591836734694,
+    "balacc_run": 0.6428571428571427
+   },
+   "rf_pool_w": {
+    "balacc": 0.6556122448979591,
+    "balacc_run": 0.673469387755102
+   },
+   "rf_sup": {
+    "balacc": 0.6224489795918366,
+    "balacc_run": 0.6326530612244897
+   }
+  }
+ ],
+ "secs": 7.336001873016357,
+ "ts": "2026-10-26T23:20:25"
+}

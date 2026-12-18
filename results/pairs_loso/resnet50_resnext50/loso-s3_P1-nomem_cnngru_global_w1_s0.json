@@ -1,0 +1,214 @@
+{
+ "balacc": 0.9916666666666667,
+ "macro_f1": 0.9916660879227724,
+ "n_windows": 240,
+ "per_class_recall": {
+  "resnet50": 0.9833333333333333,
+  "resnext50": 1.0
+ },
+ "confusion": [
+  [
+   118,
+   2
+  ],
+  [
+   0,
+   120
+  ]
+ ],
+ "run_balacc": 1.0,
+ "n_runs": 30,
+ "tag": "loso-s3_P1-nomem_cnngru_global_w1_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s1,s2,s3",
+  "classes": "resnet50,resnext50",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s3",
+  "channel": "P1-nomem",
+  "model": "cnngru",
+  "win": 1.0,
+  "epochs": 150,
+  "patience": 30,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "crops": 32,
+  "no_aug": false,
+  "norm": "global",
+  "seed": 0,
+  "out": "results/pairs_loso/resnet50_resnext50",
+  "tag": null
+ },
+ "classes": [
+  "resnet50",
+  "resnext50"
+ ],
+ "n_params": 172994,
+ "best_val_balacc": 1.0,
+ "epochs_run": 31,
+ "curve": [
+  {
+   "epoch": 0,
+   "train_loss": 0.2919695172458887,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 1,
+   "train_loss": 0.20915860123932362,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.20583947437504926,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.2026170523216327,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.18812616107364497,
+   "val_balacc": 0.96875
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.20596078597009182,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.19180110283195972,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.19401845522224903,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.18543491140007973,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.1710792432228724,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.18536506406962872,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.1815688976397117,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.18624415000279745,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.18030136885742346,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.178994990264376,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.18273282113174596,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.1938999549796184,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.18566481086115041,
+   "val_balacc": 0.9583333333333333
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.16509950471421084,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.1753562999268373,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.17433049778143564,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 21,
+   "train_loss": 0.1731910059849421,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 22,
+   "train_loss": 0.17975699280699095,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 23,
+   "train_loss": 0.1756103957692782,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 24,
+   "train_loss": 0.17968424037098885,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 25,
+   "train_loss": 0.18313003269334635,
+   "val_balacc": 0.9791666666666667
+  },
+  {
+   "epoch": 26,
+   "train_loss": 0.19316859605411688,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 27,
+   "train_loss": 0.18592862163980803,
+   "val_balacc": 1.0
+  },
+  {
+   "epoch": 28,
+   "train_loss": 0.1720240470021963,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 29,
+   "train_loss": 0.17628899837533632,
+   "val_balacc": 0.9895833333333333
+  },
+  {
+   "epoch": 30,
+   "train_loss": 0.17023946158587933,
+   "val_balacc": 0.9583333333333333
+  }
+ ],
+ "train_runs": 48,
+ "val_runs": 12,
+ "test_runs": 30,
+ "secs": 2.681053638458252,
+ "ts": "2026-10-21T13:19:17"
+}

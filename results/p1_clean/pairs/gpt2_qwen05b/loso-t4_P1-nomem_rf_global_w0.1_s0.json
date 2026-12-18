@@ -1,0 +1,48 @@
+{
+ "tag": "loso-t4_P1-nomem_rf_global_w0.1_s0",
+ "args": {
+  "root": "data",
+  "sessions": "t1,t2,t3,t4",
+  "classes": "gpt2,qwen05b",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "t4",
+  "channel": "P1-nomem",
+  "win": 0.1,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/p1_clean/pairs/gpt2_qwen05b",
+  "tag": null
+ },
+ "classes": [
+  "gpt2",
+  "qwen05b"
+ ],
+ "balacc": 0.9979166666666667,
+ "macro_f1": 0.9979166576243821,
+ "run_balacc": 1.0,
+ "n_windows": 2400,
+ "n_runs": 30,
+ "n_feats": 125,
+ "per_class_recall": {
+  "gpt2": 0.9958333333333333,
+  "qwen05b": 1.0
+ },
+ "confusion": [
+  [
+   1195,
+   5
+  ],
+  [
+   0,
+   1200
+  ]
+ ],
+ "train_runs": 90,
+ "test_runs": 30,
+ "secs": 5.507352590560913,
+ "ts": "2026-10-23T12:58:34"
+}

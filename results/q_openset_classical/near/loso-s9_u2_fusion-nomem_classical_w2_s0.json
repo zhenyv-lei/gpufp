@@ -1,0 +1,108 @@
+{
+ "tag": "loso-s9_u2_fusion-nomem_classical_w2_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10",
+  "test_session": "s9",
+  "unknown_split": 2,
+  "unknown": null,
+  "unknown_sessions": null,
+  "channel": "fusion-nomem",
+  "model": "cnngru",
+  "norm": "hybrid",
+  "win": 2.0,
+  "supcon": 0.0,
+  "objective": "ce",
+  "metric_w": 1.0,
+  "epochs": 150,
+  "patience": 30,
+  "crops": 32,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "fur": 0.05,
+  "knn": 10,
+  "mcd": 20,
+  "ensemble": 1,
+  "subclass": false,
+  "oe_sessions": null,
+  "oe_w": 0.5,
+  "no_nn": true,
+  "seed": 0,
+  "no_aug": false,
+  "out": "results/q_openset_classical/near",
+  "tag": null
+ },
+ "known": [
+  "bert_base",
+  "distilbert",
+  "idle",
+  "inthash",
+  "qwen05b",
+  "resnet101",
+  "resnet18",
+  "resnet50",
+  "vgg16",
+  "vit_b16"
+ ],
+ "unknown": [
+  "resnext50",
+  "gpt2",
+  "mobilenet_v3",
+  "sgemm"
+ ],
+ "scores": {
+  "rf_msp": {
+   "auroc": 0.9572878086419754,
+   "auroc_run": 0.9645679012345679,
+   "open_f1": 0.9228408230603428,
+   "closed_balacc": 0.9966666666666667,
+   "thr": 0.19423055555555546,
+   "unknown_reject_rate": 0.7541666666666667,
+   "known_accept_rate": 0.9462962962962963,
+   "per_class_reject": {
+    "gpt2": 0.6833333333333333,
+    "mobilenet_v3": 1.0,
+    "resnext50": 1.0,
+    "sgemm": 0.3333333333333333
+   },
+   "unknown_reject_rate_run": 0.7333333333333333
+  },
+  "feat_knn": {
+   "auroc": 0.7807561728395062,
+   "auroc_run": 0.8160493827160493,
+   "open_f1": 0.813880118199183,
+   "closed_balacc": 0.9966666666666667,
+   "thr": 11.85892209547964,
+   "unknown_reject_rate": 0.3125,
+   "known_accept_rate": 0.9462962962962963,
+   "per_class_reject": {
+    "gpt2": 0.13333333333333333,
+    "mobilenet_v3": 0.1,
+    "resnext50": 0.016666666666666666,
+    "sgemm": 1.0
+   },
+   "unknown_reject_rate_run": 0.3333333333333333
+  },
+  "iforest": {
+   "auroc": 0.6044753086419754,
+   "auroc_run": 0.6088888888888888,
+   "open_f1": 0.7279548148623064,
+   "closed_balacc": 0.9966666666666667,
+   "thr": 0.5190746899138281,
+   "unknown_reject_rate": 0.06666666666666667,
+   "known_accept_rate": 0.95,
+   "per_class_reject": {
+    "gpt2": 0.13333333333333333,
+    "mobilenet_v3": 0.0,
+    "resnext50": 0.0,
+    "sgemm": 0.13333333333333333
+   },
+   "unknown_reject_rate_run": 0.0
+  }
+ },
+ "n_test_windows": 780,
+ "n_unknown_windows": 240,
+ "secs": 7.007983446121216,
+ "ts": "2026-10-26T23:13:34"
+}

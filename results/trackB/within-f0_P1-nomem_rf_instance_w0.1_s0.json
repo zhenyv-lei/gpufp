@@ -1,0 +1,48 @@
+{
+ "tag": "within-f0_P1-nomem_rf_instance_w0.1_s0",
+ "args": {
+  "root": ".",
+  "sessions": "gate",
+  "classes": "resnet50_b16,resnext50_b16",
+  "split": "within",
+  "folds": 5,
+  "fold": 0,
+  "test_session": null,
+  "channel": "P1-nomem",
+  "win": 0.1,
+  "rate": 50.0,
+  "norm": "instance",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/trackB",
+  "tag": null
+ },
+ "classes": [
+  "resnet50_b16",
+  "resnext50_b16"
+ ],
+ "balacc": 0.5489583333333333,
+ "macro_f1": 0.4635771075646106,
+ "run_balacc": 0.75,
+ "n_windows": 960,
+ "n_runs": 12,
+ "n_feats": 125,
+ "per_class_recall": {
+  "resnet50_b16": 0.9479166666666666,
+  "resnext50_b16": 0.15
+ },
+ "confusion": [
+  [
+   455,
+   25
+  ],
+  [
+   408,
+   72
+  ]
+ ],
+ "train_runs": 48,
+ "test_runs": 12,
+ "secs": 3.005232095718384,
+ "ts": "2026-10-21T03:07:18"
+}

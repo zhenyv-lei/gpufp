@@ -1,0 +1,48 @@
+{
+ "tag": "loso-s10_fusion-nomem+pcie_rf_global_w0.1_s0",
+ "args": {
+  "root": "data",
+  "sessions": "s7,s8,s9,s10",
+  "classes": "bert_base,distilbert",
+  "split": "loso",
+  "folds": 5,
+  "fold": 0,
+  "test_session": "s10",
+  "channel": "fusion-nomem+pcie",
+  "win": 0.1,
+  "rate": 50.0,
+  "norm": "global",
+  "trees": 300,
+  "seed": 0,
+  "out": "results/q_p2pcie/pairs/bert_base_distilbert",
+  "tag": null
+ },
+ "classes": [
+  "bert_base",
+  "distilbert"
+ ],
+ "balacc": 0.99375,
+ "macro_f1": 0.9937499468311449,
+ "run_balacc": 1.0,
+ "n_windows": 2400,
+ "n_runs": 30,
+ "n_feats": 225,
+ "per_class_recall": {
+  "bert_base": 0.9908333333333333,
+  "distilbert": 0.9966666666666667
+ },
+ "confusion": [
+  [
+   1189,
+   11
+  ],
+  [
+   4,
+   1196
+  ]
+ ],
+ "train_runs": 90,
+ "test_runs": 30,
+ "secs": 20.01380443572998,
+ "ts": "2026-10-25T14:25:02"
+}

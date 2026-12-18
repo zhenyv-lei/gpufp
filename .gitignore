@@ -1,0 +1,18 @@
+# the dataset (hf download ... --local-dir dataset) and new recordings
+dataset/
+data/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build files (iclr2027_conference.bbl is kept so the paper builds without BibTeX)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+
+# OS
+.DS_Store
