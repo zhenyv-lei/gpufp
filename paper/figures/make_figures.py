@@ -352,23 +352,102 @@ with open(f'{OUT}/comparison_table.tex', 'w') as f:
             f.write('\\midrule\n')
     f.write('\\bottomrule\n\\end{tabular}\n')
 
-TASKS = ['14 classes, 2 s', '14 classes, 0.1 s', 'BERT vs. DistilBERT', 'ResNet-50 vs. -101', 'near unknowns (AUROC)',
-         'far unknowns rejected', 'compute co-tenant, +1 run', 'render co-tenant, +1 run']
-fig, ax = plt.subplots(figsize=(3.3, 2.35))
-for k, (idx, lab, col, mk) in enumerate([(0, 'prior pipeline (1 Hz telemetry, forest)', GREY, 's'), (2, 'ours, Phase 1 (passive)', BLUE, 'o'),
-                                         (5, 'ours, Phase 2 (active)', GOLD, 'D')]):
-    v = [None if x is None else (x / 100 if x > 1.5 else x) for x in ROWS6[idx][3:]]
-    y = np.arange(len(TASKS))[::-1] + (0.18, 0.0, -0.18)[k]
-    ax.scatter([x for x in v if x is not None], [yy for yy, x in zip(y, v) if x is not None], color=col, marker=mk, s=16, zorder=3, label=lab, lw=0)
-    if idx == 0:
-        for yy, x in zip(y, v):
-            if x is None:
-                ax.text(0.405, yy, 'prior: needs $\\geq$1 s', va='center', fontsize=5.8, color=GREY)
-for yy in range(len(TASKS)):
-    ax.axhline(yy, color='#dddddd', lw=0.4, zorder=0)
-ax.set_yticks(np.arange(len(TASKS))[::-1]); ax.set_yticklabels(TASKS, fontsize=6.4)
-ax.set_xlim(0.4, 1.015); ax.set_xticks([0.4, 0.6, 0.8, 1.0]); ax.tick_params(labelsize=6.5, length=2)
-ax.set_xlabel('accuracy, AUROC or fraction rejected', fontsize=6.6)
-ax.legend(frameon=False, fontsize=5.8, loc='lower left', bbox_to_anchor=(-0.02, 1.0), ncol=1, handletextpad=0.2, borderaxespad=0.1)
-fig.tight_layout(pad=0.3); fig.savefig(f'{OUT}/headline.pdf'); plt.close(fig)
+# Headline figure: the prior pipeline against our active attacker, as errors on log axes, so that gains close to
+# 1.0 (0.975 -> 0.999) stay visible. The passive attacker and the per-component ablation are in Table 2.
+from matplotlib.lines import Line2D
+
+
+def err_pct(pat):
+    v = [100 * (1 - r['balacc']) for r in load(pat)]
+    assert v, pat
+    return float(np.mean(v)), float(np.std(v))
+
+
+P, A = ROWS6[0], ROWS6[5]                                   # prior pipeline, ours (active)
+PRIOR_W, OURS_W = [1, 2, 4, 8], [0.1, 2]
+pt = [err_pct(f'q_prior/closed/*_w{w}_s0.json') for w in PRIOR_W]
+at = [err_pct(f'final_loso6/loso-*_fusion-nomem_cnngru_*_w{w}_s0.json') for w in OURS_W]
+assert abs(pt[1][0] - 100 * (1 - P[3])) < 1e-9 and abs(at[1][0] - 100 * (1 - A[3])) < 1e-9   # same cells as Table 2
+
+
+def near_accepted(rs, scores):
+    """% of near-unknown windows accepted at the 5 % false-alarm threshold, for the score with the best AUROC (as in Table 2)."""
+    best = max(scores, key=lambda s: np.mean([r['scores'][s]['auroc'] for r in rs]))
+    return 100 * (1 - np.mean([r['scores'][best]['unknown_reject_rate'] for r in rs])), best
+
+
+def plain_nn(a):
+    return (a['model'] == 'cnngru' and a['win'] == 2 and a.get('objective', 'ce') == 'ce' and a.get('supcon', 0) == 0
+            and not a.get('subclass') and not a.get('oe_sessions'))
+
+
+near_p = near_accepted(load('q_prior/near/*.json'), ['rf_msp', 'feat_knn', 'iforest'])
+near_a = near_accepted([r for r in load('q_openset_struct/*.json') if plain_nn(r['args']) and r['args']['channel'] == 'fusion-nomem'
+                        and r['args']['sessions'].startswith('s1,s2,s3,s4') and r['args'].get('unknown') != 'none'],
+                       ['nn_knn', 'ens_knn', 'ens_energy', 'ens_msp'])
+HARD = [('BERT vs. DistilBERT †', 100 * (1 - P[5]), 100 * (1 - A[5])),
+        ('ResNet-50 vs. -101', 100 * (1 - P[6]), 100 * (1 - A[6])),
+        ('near unknowns accepted', near_p[0], near_a[0]),
+        ('far unknowns accepted', 100 - P[8], 100 - A[8]),
+        ('compute co-tenant, +1 run', 100 * (1 - P[9]), 100 * (1 - A[9])),
+        ('render co-tenant, +1 run', 100 * (1 - P[10]), 100 * (1 - A[10]))]
+print('== headline figure (error %: prior -> ours, reduction)')
+for w, (m, sd) in zip(PRIOR_W, pt):
+    print(f'  prior, {w} s window: {m:.2f} ± {sd:.2f}')
+for w, (m, sd) in zip(OURS_W, at):
+    print(f'  ours,  {w} s window: {m:.3f} ± {sd:.3f}')
+print(f'  14 classes at 2 s: {pt[1][0] / at[1][0]:.1f}x fewer errors')
+for lab, p, a in HARD:
+    print(f'  {lab:30s} {p:6.2f} -> {a:6.2f}  ' + (f'{p / a:.1f}x' if a > 0 else 'none left'))
+print(f'  near unknowns: prior score {near_p[1]}, ours {near_a[1]}')
+
+INK, LINE = '#333333', '#c8c8c8'
+fig = plt.figure(figsize=(5.5, 1.85))
+gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.5], left=0.075, right=0.905, bottom=0.195, top=0.775, wspace=0.86)
+axa, axb = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+
+# (a) closed set: error against the observed window
+axa.axvspan(0.06, 1, color='#efefef', lw=0, zorder=0)
+axa.text(0.245, 7.0, 'prior: no\nsample\nbefore 1 s', ha='center', va='top', fontsize=6.2, color=INK)
+axa.errorbar(PRIOR_W, [m for m, _ in pt], yerr=[sd for _, sd in pt], color=GREY, marker='s', ms=3.6, lw=1.0, elinewidth=0.6, capsize=0, zorder=3)
+axa.errorbar(OURS_W, [m for m, _ in at], yerr=[sd for _, sd in at], color=GOLD, marker='D', ms=3.6, lw=1.0, elinewidth=0.6, capsize=0, zorder=3)
+axa.annotate('', xy=(2, at[1][0] * 1.45), xytext=(2, (pt[1][0] - pt[1][1]) / 1.08), arrowprops=dict(arrowstyle='->', lw=0.7, color=INK))
+axa.text(1.8, (at[1][0] * pt[1][0]) ** 0.5, f'$\\approx${pt[1][0] / at[1][0]:.0f}$\\times$\nfewer\nerrors', fontsize=6.4, color=INK, va='center', ha='right')
+axa.set_xscale('log'); axa.set_yscale('log')
+axa.set_xlim(0.06, 14); axa.set_ylim(0.03, 12)
+axa.set_xticks([0.1, 1, 10]); axa.set_xticklabels(['0.1', '1', '10'])
+axa.set_yticks([0.1, 1, 10]); axa.set_yticklabels(['0.1', '1', '10'])
+axa.minorticks_off(); axa.tick_params(labelsize=6.5, length=2)
+axa.set_xlabel('observed window (s)', fontsize=6.8); axa.set_ylabel('error (%)', fontsize=6.8)
+axa.set_title('(a) 14 workloads, by time watched', fontsize=7.2, pad=4, loc='left')
+
+# (b) harder tasks: one row per task, prior -> ours
+ys = [7.0, 6.0, 4.5, 3.5, 2.0, 1.0]
+for y in ys:
+    axb.axhline(y, color='#eeeeee', lw=0.4, zorder=0)
+for (lab, p, a), y in zip(HARD, ys):
+    if a > 0:
+        axb.plot([p, a], [y, y], color=LINE, lw=1.6, zorder=1, solid_capstyle='round')
+        axb.scatter([a], [y], color=GOLD, marker='D', s=15, lw=0, zorder=3)
+        txt = f'{p / a:.1f}$\\times$'
+    else:
+        axb.annotate('', xy=(1.06, y), xytext=(p, y), arrowprops=dict(arrowstyle='->', lw=0.9, color=GOLD), zorder=2)
+        axb.text(1.12, y + 0.3, '0 %', fontsize=6.2, color=INK, va='bottom')
+        txt = 'to 0'
+    axb.scatter([p], [y], color=GREY, marker='s', s=13, lw=0, zorder=3)
+    axb.text(140, y, txt, fontsize=6.4, color=INK, va='center', ha='left', clip_on=False)
+axb.text(140, 7.75, 'fewer\nerrors', fontsize=6.2, color=INK, va='bottom', ha='left', clip_on=False)
+axb.set_xscale('log'); axb.set_xlim(1, 100)
+axb.set_xticks([1, 10, 100]); axb.set_xticklabels(['1', '10', '100']); axb.minorticks_off()
+axb.set_yticks(ys); axb.set_yticklabels([h[0] for h in HARD], fontsize=6.4)
+axb.set_ylim(0.4, 7.6); axb.tick_params(axis='x', labelsize=6.5, length=2); axb.tick_params(axis='y', length=0)
+axb.set_xlabel('error (%)', fontsize=6.8)
+axb.set_title('(b) harder tasks, 2 s windows', fontsize=7.2, pad=4, loc='right')
+fig.legend(handles=[Line2D([], [], color=GREY, marker='s', ms=3.6, ls='', label='prior pipeline (1 Hz telemetry, forest)'),
+                    Line2D([], [], color=GOLD, marker='D', ms=3.6, ls='', label='ours, active (L2 probe + 50 Hz telemetry, CNN–GRU)')],
+           loc='upper center', bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=6.4, handletextpad=0.2, columnspacing=1.2)
+fig.savefig(f'{OUT}/headline.pdf')
+if os.path.isdir('website/img'):                           # a PNG copy for the project page, where that folder exists
+    fig.savefig('website/img/headline.png', dpi=300)
+plt.close(fig)
 print('figures written to', OUT)
