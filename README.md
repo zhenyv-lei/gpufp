@@ -13,13 +13,15 @@ neighbour runs something it has never seen, from two signals:
 
 - **passive:** five NVML telemetry fields (power, GPU and memory utilisation, SM clock, temperature) at 50 Hz, which
   every user can read;
-- **active:** additionally, a single-warp pointer chase through the shared L2 cache whose latency records the
-  neighbour's kernels at millisecond resolution.
+- **active:** additionally, a single-warp probe kernel that times its own reads through the shared L2 cache; because
+  the neighbour's kernels evict the probe's data, its latency traces the neighbour's memory traffic at millisecond
+  resolution.
 
 A CNN–GRU encoder maps either signal to one embedding that identifies the workload, scores how unfamiliar it is and
-adapts from a few labelled runs. On 6,026 runs from one RTX 4070 Super, always tested on a recording
-session not used for training, the active attacker tells 14 workloads apart at 0.999 balanced accuracy from 0.1 s of
-data, where a 1 Hz telemetry pipeline with a Random Forest needs at least 1 s and, on 2 s windows, makes 25 times more errors.
+adapts from a few labelled runs. On 6,026 runs from one RTX 4070 Super, tested on recording sessions not used for
+training, the active attacker tells 14 workloads apart at 0.999 balanced accuracy from 0.1 s of data, where our
+re-implementation of a prior 1 Hz telemetry pipeline (hand-crafted statistics and a Random Forest) needs at least 1 s
+and, on 2 s windows, makes about 25 times more errors.
 
 ## Layout
 

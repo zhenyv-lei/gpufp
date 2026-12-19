@@ -65,15 +65,14 @@ fig, ax = plt.subplots(figsize=(3.3, 2.2))
 print('== time to identify')
 for pat, lab, col, ls, mk, ytxt in [('tti6/tti-*_P2_cnngru_hybrid_w0.05_s0.json', 'probe', GOLD, '-', 'o', 0.981),
                                     ('tti/tti-*_fusion-nomem_cnngru_hybrid_w0.1_s0.json', 'fusion (dashed)', 'k', '--', 's', 1.012),
-                                    ('p1_clean/tti/tti-*_P1-nomem_cnngru_global_w0.1_s0.json', 'telemetry, passive attacker', BLUE, '-', 'o', 0.932),
-                                    ('tti/tti-*_P1-nomem_cnngru_global_w0.1_s0.json', 'telemetry while the probe runs', BLUE, ':', '^', 0.826)]:
+                                    ('p1_clean/tti/tti-*_P1-nomem_cnngru_global_w0.1_s0.json', 'telemetry, passive attacker', BLUE, '-', 'o', 0.926)]:
     T, m, s, single, n = curve(pat)
     print(f'  {lab:28s} n={n} single-window {single:.3f} | ' + ' '.join(f'{t:g}s:{a:.3f}' for t, a in zip(T, m)))
     ax.plot(T, m, ls, color=col, marker=mk, ms=2.5, lw=1.1)
     ax.fill_between(T, m - s, np.minimum(1, m + s), color=col, alpha=0.12, lw=0)
     ax.text(0.105, ytxt, lab, color=col, fontsize=6.8, va='center')
 ax.set_xscale('log'); ax.set_xticks([0.1, 0.2, 0.5, 1, 2, 4, 8]); ax.set_xticklabels(['0.1', '0.2', '0.5', '1', '2', '4', '8'])
-ax.minorticks_off(); ax.set_ylim(0.8, 1.022); ax.set_yticks([0.8, 0.85, 0.9, 0.95, 1.0]); ax.set_xlabel('observation time (s)'); ax.set_ylabel('balanced accuracy')
+ax.minorticks_off(); ax.set_ylim(0.9, 1.022); ax.set_yticks([0.9, 0.95, 1.0]); ax.set_xlabel('observation time (s)'); ax.set_ylabel('balanced accuracy')
 ax.grid(axis='y', lw=0.3, alpha=0.5)
 fig.tight_layout(pad=0.3); fig.savefig(f'{OUT}/tti.pdf'); plt.close(fig)
 
@@ -96,8 +95,8 @@ def confusion(pat):
 
 print('== confusion: largest off-diagonal cells (true -> predicted)')
 fig, axes = plt.subplots(1, 2, figsize=(5.5, 3.05))
-for ax, (pat, title) in zip(axes, [('final_phase1_t4/loso-*_P1-nomem_cnngru_global_w2_s0.json', 'Telemetry (Phase 1), 2 s windows'),
-                                   ('final_loso6/loso-*_P2_cnngru_hybrid_w0.1_s0.json', 'Probe (Phase 2), 0.1 s windows')]):
+for ax, (pat, title) in zip(axes, [('final_phase1_t4/loso-*_P1-nomem_cnngru_global_w2_s0.json', 'Telemetry, 2 s windows'),
+                                   ('final_loso6/loso-*_P2_cnngru_hybrid_w0.1_s0.json', 'Probe, 0.1 s windows')]):
     cm, n = confusion(pat)
     off = cm.copy(); np.fill_diagonal(off, 0)
     top = np.dstack(np.unravel_index(np.argsort(-off, axis=None)[:6], off.shape))[0]
@@ -107,14 +106,14 @@ for ax, (pat, title) in zip(axes, [('final_phase1_t4/loso-*_P1-nomem_cnngru_glob
     for i in range(14):
         for j in range(14):
             if cm[i, j] >= 0.015 and i != j:
-                ax.text(j, i, f'{100 * cm[i, j]:.0f}', ha='center', va='center', fontsize=4.6, color=RED)
+                ax.text(j, i, f'{100 * cm[i, j]:.0f}', ha='center', va='center', fontsize=6, color=RED)
     ax.set_xticks(range(14)); ax.set_yticks(range(14))
-    ax.set_xticklabels([SHORT[c] for c in ORDER], rotation=90, fontsize=5.2)
-    ax.set_yticklabels([SHORT[c] for c in ORDER] if ax is axes[0] else [], fontsize=5.2)
-    ax.set_title(title, fontsize=7.5, pad=4); ax.tick_params(length=1.5, width=0.4); ax.set_xlabel('predicted class', fontsize=7)
+    ax.set_xticklabels([SHORT[c] for c in ORDER], rotation=90, fontsize=6.5)
+    ax.set_yticklabels([SHORT[c] for c in ORDER] if ax is axes[0] else [], fontsize=6.5)
+    ax.set_title(title, fontsize=8, pad=4); ax.tick_params(length=1.5, width=0.4); ax.set_xlabel('predicted class', fontsize=8)
     for sp in ax.spines.values():
         sp.set_visible(True); sp.set_linewidth(0.4)
-axes[0].set_ylabel('true class', fontsize=7)
+axes[0].set_ylabel('true class', fontsize=8)
 fig.tight_layout(pad=0.5, w_pad=0.8); fig.savefig(f'{OUT}/confusion.pdf', bbox_inches='tight', pad_inches=0.02); plt.close(fig)
 
 # ---------------------------------------------------------------- far unknowns per class (figure)
@@ -124,7 +123,7 @@ def key(a):
 
 far_cl = {key(r['args']): r for r in load('q_openset_classical/far/*.json') if r['args']['channel'] == 'P2'}
 far_ln = {}
-for r in load('farunk/*.json') + load('q_farunk2/*.json'):
+for r in load('q_farunk2/*.json'):                          # the four later sessions, as in Table 5
     a = r['args']
     if a['channel'] == 'P2' and a['model'] == 'cnngru' and a['win'] == 2 and a.get('unknown') == 'none' and not a.get('subclass') and not a.get('oe_sessions'):
         k = key(a)
@@ -154,20 +153,20 @@ print('== traces (one run each, batch 16)')
 for j, (cfg, v) in enumerate(D['victims'].items()):
     ax = axes[0, j]; t = np.array(v['t'])
     ax.plot(t, v['power'], color=BLUE, lw=1.0); ax.set_ylim(108, 126); ax.set_xlim(0, 8); ax.set_xticks([0, 4, 8])
-    ax.set_title(f"({'abcd'[j]}) {NAMES[cfg]}", fontsize=7.5, pad=3)
-    ax.text(0.04, 0.10, f"{np.mean(v['power']):.0f} W, mem. util. {np.mean(v['util_mem']):.0f} %", transform=ax.transAxes, fontsize=5.8, color=BLUE)
-    ax.tick_params(labelsize=6, length=2, width=0.4)
+    ax.set_title(f"({'abcd'[j]}) {NAMES[cfg]}", fontsize=8.5, pad=3)
+    ax.text(0.04, 0.10, f"{np.mean(v['power']):.0f} W, mem. {np.mean(v['util_mem']):.0f} %", transform=ax.transAxes, fontsize=6.8, color=BLUE)
+    ax.tick_params(labelsize=7, length=2, width=0.4)
     if j:
         ax.set_yticklabels([])
     ax = axes[1, j]; pair = 'bert' in cfg
     ax.plot(v['probe_t_ms'], v['probe_ns'], color=GOLD, lw=0.55)
     ax.set_ylim((265, 345) if pair else (200, 1400)); ax.set_xlim(0, 100); ax.set_xticks([0, 50, 100])
-    ax.tick_params(labelsize=6, length=2, width=0.4)
+    ax.tick_params(labelsize=7, length=2, width=0.4)
     if j in (1, 3):
         ax.set_yticklabels([])
     print(f"  {NAMES[cfg]:11s} power {np.mean(v['power']):.1f} W  util_mem {np.mean(v['util_mem']):.1f} %  probe median {np.median(v['probe_ns']):.0f} ns  rate {v['probe_rate_hz']:.0f}/s")
-axes[0, 0].set_ylabel('power (W)', fontsize=6.5); axes[1, 0].set_ylabel('probe latency\n(ns per step)', fontsize=6.5)
-axes[0, 1].set_xlabel('time (s): telemetry, 8 s', fontsize=6.5, x=1.1, labelpad=1); axes[1, 1].set_xlabel('time (ms): probe, 100 ms', fontsize=6.5, x=1.1, labelpad=1)
+axes[0, 0].set_ylabel('power (W)', fontsize=7.5); axes[1, 0].set_ylabel('probe latency\n(ns per step)', fontsize=7.5)
+axes[0, 1].set_xlabel('time (s): telemetry, 8 s', fontsize=7.5, x=1.1, labelpad=1); axes[1, 1].set_xlabel('time (ms): probe, 100 ms', fontsize=7.5, x=1.1, labelpad=1)
 fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6); fig.savefig(f'{OUT}/traces.pdf'); plt.close(fig)
 
 # ---------------------------------------------------------------- probe latency distribution (figure)
@@ -205,8 +204,8 @@ fig.tight_layout(pad=0.3, w_pad=0.6); fig.savefig(f'{OUT}/pairs.pdf'); plt.close
 # ---------------------------------------------------------------- embeddings with far unknowns + per-kind rejection (figure)
 E = json.load(open(f'{OUT}/fig_data/tsne.json'))
 KIND_MK = {'train_resnet18': ('v', 'train step'), 'video3d': ('D', 'video CNN'), 'gcn': ('s', 'GCN'), 'fft': ('X', 'FFT'), 'sort': ('P', 'sort')}
-TXT = {'resnet18': 'R18', 'resnet50': 'R50', 'resnet101': 'R101', 'resnext50': 'RNX', 'vgg16': 'VGG', 'mobilenet_v3': 'MBN', 'vit_b16': 'ViT',
-       'bert_base': 'BERT', 'distilbert': 'DBERT', 'gpt2': 'GPT2', 'qwen05b': 'Qwen', 'sgemm': 'GEMM', 'inthash': 'hash', 'idle': 'idle'}
+TXT = {'resnet18': 'R18', 'resnet50': 'R50', 'resnet101': 'R101', 'resnext50': 'ResNeXt', 'vgg16': 'VGG', 'mobilenet_v3': 'MobileNet', 'vit_b16': 'ViT',
+       'bert_base': 'BERT', 'distilbert': 'DistilBERT', 'gpt2': 'GPT2', 'qwen05b': 'Qwen', 'sgemm': 'SGEMM', 'inthash': 'hash', 'idle': 'idle'}
 fig = plt.figure(figsize=(5.5, 2.3))
 axes = [fig.add_axes(r) for r in ([0.005, 0.17, 0.31, 0.74], [0.325, 0.17, 0.31, 0.74], [0.765, 0.17, 0.23, 0.62])]
 cmap = plt.get_cmap('tab20')
@@ -217,12 +216,13 @@ for ax, (name, title) in zip(axes[:2], [('telemetry', '(a) Telemetry embedding')
         m = y == k
         ax.scatter(xy[m, 0], xy[m, 1], s=9, color=cmap(k), lw=0, alpha=0.8, rasterized=True)
         cx, cy = np.median(xy[m], 0)
-        left = c == 'idle'
-        ax.text(cx + (-0.035 if left else 0.035) * span[0], cy, TXT[c], fontsize=5, ha='right' if left else 'left', va='center', color=cmap(k) if k % 2 == 0 else 'k')
+        left = c in {'telemetry': {'idle', 'inthash'}, 'probe': {'idle', 'bert_base', 'distilbert'}}[name]
+        dy = {'probe': {'idle': 0.045, 'inthash': -0.085, 'bert_base': 0.045, 'distilbert': -0.02}}.get(name, {}).get(c, 0)
+        ax.text(cx + (-0.035 if left else 0.035) * span[0], cy + dy * span[1], TXT[c], fontsize=6, ha='right' if left else 'left', va='center', color=cmap(k) if k % 2 == 0 else 'k')
     for k, c in enumerate(e['unknown_kinds']):
         m = yu == k
         ax.scatter(xu[m, 0], xu[m, 1], s=11, marker=KIND_MK[c][0], facecolor='none', edgecolor='k', lw=0.5, label=KIND_MK[c][1], rasterized=True)
-    ax.margins(0.09); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(title, fontsize=7.5, pad=3)
+    ax.margins(x=0.25 if name == 'telemetry' else 0.27, y=0.09); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(title, fontsize=7.5, pad=3)
     for sp in ax.spines.values():
         sp.set_visible(True); sp.set_linewidth(0.4)
 h, l = axes[0].get_legend_handles_labels()
@@ -252,8 +252,11 @@ TEN = {'loader': {'P1-nomem': ['m1', 'm2'], 'P2': ['m3'], 'fusion-nomem': ['m3']
 CLEAN = {'P1-nomem': ('pcie/loso-t[5-8]_P1-nomem_{m}_global_w2_s0.json', 'global'), 'P2': ('q_p2pcie/closed/loso-s*_P2_{m}_*_w2_s0.json', None),
          'fusion-nomem': ('q_p2pcie/closed/loso-s*_fusion-nomem_{m}_*_w2_s0.json', None)}
 # one run per class of adaptation, mean of seeds 0-2: printed by experiments/aggregate_fewshot_classical.py (forest rf_pool_w, learned full fine-tune)
-ADAPT = {('compute', 'P1-nomem'): (0.546, 0.614), ('render', 'P1-nomem'): (0.551, 0.727), ('compute', 'P2'): (0.595, 0.568),
+ADAPT = {('compute', 'P1-nomem'): (0.546, 0.614), ('render', 'P1-nomem'): (0.551, 0.727), ('compute', 'P2'): (0.5952, 0.568),
          ('render', 'P2'): (0.517, 0.268), ('compute', 'fusion-nomem'): (0.599, 0.651), ('render', 'fusion-nomem'): (0.588, 0.516)}
+# s.d. of the same cells over seeds 0-2, also printed by aggregate_fewshot_classical.py (error bars of the +1-run bars)
+ADAPT_SD = {('compute', 'P1-nomem'): (0.017, 0.021), ('render', 'P1-nomem'): (0.006, 0.011), ('compute', 'P2'): (0.001, 0.032),
+            ('render', 'P2'): (0.017, 0.015), ('compute', 'fusion-nomem'): (0.025, 0.023), ('render', 'fusion-nomem'): (0.010, 0.033)}
 print('== co-tenants (forest / CNN-GRU): clean, clean-trained under the co-tenant, +1 run per class, within-session forest')
 fig, axes = plt.subplots(2, 3, figsize=(5.5, 2.35), sharey=True, sharex=True)
 for i, ten in enumerate(('compute', 'render')):
@@ -267,20 +270,20 @@ for i, ten in enumerate(('compute', 'render')):
         print(f'  {ten:8s} {lab:9s} clean {vals[0][0]:.3f}/{vals[1][0]:.3f}  co-tenant {vals[0][1]:.3f}/{vals[1][1]:.3f}  +1 run {vals[0][2]:.3f}/{vals[1][2]:.3f}  within {within:.3f} (n={nw})')
         x = np.arange(3)
         ax.bar(x - 0.19, vals[0], 0.36, color='#9a9a9a', label='forest'); ax.bar(x + 0.19, vals[1], 0.36, color=BLUE, label='CNN–GRU')
+        ax.errorbar([2 - 0.19, 2 + 0.19], [vals[0][2], vals[1][2]], yerr=ADAPT_SD[(ten, ch)], fmt='none', ecolor='k', elinewidth=0.6, capsize=1.5, zorder=6)
         for k in range(3):
             for dx, v in ((-0.19, vals[0][k]), (0.19, vals[1][k])):
-                ax.text(k + dx, v + 0.02, f'{v:.2f}'[1:] if v < 0.995 else '1.0', ha='center', fontsize=4.8)
+                kw = dict(zorder=5, bbox=dict(facecolor='white', edgecolor='none', pad=0.2)) if k == 2 else {}
+                ax.text(k + dx, v + (0.06 if k == 2 else 0.02), f'{v:.2f}'[1:] if v < 0.995 else '1.0', ha='center', fontsize=6, **kw)
         ax.axhline(within, color=RED, lw=0.7, ls='--'); ax.axhline(1 / 14, color='k', lw=0.4, ls=':')
-        if i == 0 and j == 0:
-            ax.text(1.0, within + 0.04, 'trained inside the\nco-tenant session', color=RED, fontsize=4.9, ha='center')
         if i == 0 and j == 1:
-            ax.legend(frameon=False, fontsize=5.4, loc='center', bbox_to_anchor=(0.46, 0.5), handlelength=1.0, borderpad=0)
-        ax.set_xticks(x); ax.set_xticklabels(['no\nco-tenant', 'with\nco-tenant', '+1 run\nper class'], fontsize=5.8)
-        ax.set_ylim(0, 1.12); ax.set_yticks([0, 0.5, 1]); ax.tick_params(labelsize=6, length=2)
+            ax.legend(frameon=False, fontsize=6.5, loc='center', bbox_to_anchor=(0.50, 0.42), handlelength=0.8, handletextpad=0.4, borderpad=0)
+        ax.set_xticks(x); ax.set_xticklabels(['no\nco-tenant', 'with\nco-tenant', '+1 run\nper class'], fontsize=6.5)
+        ax.set_ylim(0, 1.12); ax.set_yticks([0, 0.5, 1]); ax.tick_params(labelsize=7, length=2)
         if i == 0:
             ax.set_title(lab, fontsize=7.5, pad=3)
         if j == 0:
-            ax.set_ylabel(f'{ten} co-tenant\nbal. accuracy', fontsize=6.5)
+            ax.set_ylabel(f'{ten} co-tenant\nbal. accuracy', fontsize=7)
 fig.tight_layout(pad=0.3, w_pad=0.6, h_pad=0.5); fig.savefig(f'{OUT}/cotenant.pdf'); plt.close(fig)
 
 # ---------------------------------------------------------------- prior pipeline vs ours: table rows and headline figure
@@ -320,7 +323,7 @@ ROWS6 = [
      acc('p1_clean/pairs/resnet50_resnet101/loso-*_P1-nomem_cnngru_*_w2_s0.json'), 0.888, 100, 0.614, 0.727),
     ('', 'probe', 'forest', acc('final_loso6/loso-*_P2_rf_*_w2_s0.json'), acc('final_loso6/loso-*_P2_rf_*_w0.1_s0.json'),
      acc('pairs_loso/bert_base_distilbert/loso-*_P2_rf_*_w2_s0.json'), acc('pairs_loso/resnet50_resnet101/loso-*_P2_rf_*_w2_s0.json'),
-     0.951, 91, 0.595, 0.517),
+     0.951, 91, 0.5952, 0.517),
     ('', 'probe', 'CNN--GRU', acc('final_loso6/loso-*_P2_cnngru_*_w2_s0.json'), acc('final_loso6/loso-*_P2_cnngru_*_w0.1_s0.json'),
      acc('pairs_loso/bert_base_distilbert/loso-*_P2_cnngru_*_w2_s0.json'), acc('pairs_loso/resnet50_resnet101/loso-*_P2_cnngru_*_w2_s0.json'),
      0.947, 96, 0.568, 0.268),
@@ -337,7 +340,7 @@ with open(f'{OUT}/comparison_table.tex', 'w') as f:
     f.write('\\begin{tabular}{lllcccccccc}\n\\toprule\n'
             ' & & & \\multicolumn{2}{c}{14 classes} & \\multicolumn{2}{c}{Hardest pairs} & \\multicolumn{2}{c}{Unknowns} & \\multicolumn{2}{c}{Co-tenant, +1 run} \\\\\n'
             '\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-11}\n'
-            ' & Signal & Model & 2\\,s & 0.1\\,s & BERT/DBERT & R50/R101 & near AUROC & far \\% & compute & render \\\\\n\\midrule\n')
+            ' & Signal & Model & 2\\,s & 0.1\\,s & BERT/DistilBERT & R50/R101 & near AUROC & far \\% & compute & render \\\\\n\\midrule\n')
     for k, r in enumerate(ROWS6):
         cells = []
         for i, v in enumerate(r[3:]):
@@ -435,6 +438,9 @@ for (lab, p, a), y in zip(HARD, ys):
         axb.text(1.12, y + 0.3, '0 %', fontsize=6.2, color=INK, va='bottom')
         txt = 'to 0'
     axb.scatter([p], [y], color=GREY, marker='s', s=13, lw=0, zorder=3)
+    axb.text(p * 1.13, y, f'{p:.1f}', fontsize=5.8, color=GREY, ha='left', va='center')                # the values themselves
+    if a > 0:
+        axb.text(a / 1.13, y, f'{a:.1f}', fontsize=5.8, color=GOLD, ha='right', va='center')
     axb.text(140, y, txt, fontsize=6.4, color=INK, va='center', ha='left', clip_on=False)
 axb.text(140, 7.75, 'fewer\nerrors', fontsize=6.2, color=INK, va='bottom', ha='left', clip_on=False)
 axb.set_xscale('log'); axb.set_xlim(1, 100)
@@ -450,4 +456,125 @@ fig.savefig(f'{OUT}/headline.pdf')
 if os.path.isdir('website/img'):                           # a PNG copy for the project page, where that folder exists
     fig.savefig('website/img/headline.png', dpi=300)
 plt.close(fig)
+# Table 2 with spread (appendix table tab:spread): mean +- s.d. of every cell. The s.d. is over held-out sessions (near
+# unknowns: over the session means of the three rotations); co-tenant cells: over seeds 0-2 on the one session per type.
+def m_sd(vals, sess=None):
+    if sess is None:
+        return float(np.mean(vals)), float(np.std(vals))
+    by = defaultdict(list)
+    for v, s in zip(vals, sess):
+        by[s].append(v)
+    return float(np.mean(vals)), float(np.std([np.mean(by[s]) for s in by]))
+
+
+def acc_sd(pat):
+    rs = load(pat)
+    assert rs, pat
+    return m_sd([r['balacc'] for r in rs])
+
+
+def prior_open_sd(kind, sessions, score='rf_msp'):
+    rs = [r for r in load(f'q_prior/{kind}/*.json') if r['args']['sessions'].startswith(sessions)]
+    v = [r['scores'][score]['auroc'] if kind == 'near' else 100 * r['scores'][score]['unknown_reject_rate'] for r in rs]
+    return m_sd(v, [r['args']['test_session'] for r in rs])
+
+
+def prior_adapt_sd(M):
+    return m_sd([row['rf_pool_w']['balacc'] for r in load(f'q_prior/adapt/*-{M}_*.json') for row in r['results'] if row['k'] == 1])
+
+
+def okey(a):
+    return (a['sessions'], a['test_session'], 'far' if a.get('unknown') == 'none' else a['unknown_split'], a['channel'])
+
+
+LEARNED_OPEN = {'far': ['farunk', 'q_farunk2'], 'near': ['p1_clean/openset', 'q_openset_struct', 'q_p2pcie/openset']}
+
+
+def open_sd(kind, sessions, ch, score):
+    # the matched cells of experiments/aggregate_openset_classical.py (5-model ensemble preferred)
+    ln = {}
+    for d in LEARNED_OPEN[kind]:
+        for r in load(f'{d}/*.json'):
+            if plain_nn(r['args']):
+                k = okey(r['args'])
+                if k not in ln or r['args'].get('ensemble', 1) > ln[k]['args'].get('ensemble', 1):
+                    ln[k] = r
+    v, sess = [], []
+    for c in load(f'q_openset_classical/{kind}/*.json'):
+        k = okey(c['args'])
+        if k[0] == sessions and k[3] == ch and k in ln:
+            s = (c if score in ('rf_msp', 'feat_knn', 'iforest') else ln[k])['scores'][score]
+            v.append(s['auroc'] if kind == 'near' else 100 * s['unknown_reject_rate']); sess.append(k[1])
+    assert v, (kind, sessions, ch, score)
+    return m_sd(v, sess)
+
+
+def adapt_sd(M, ch):
+    # one labelled run per class under co-tenant session M, seeds 0-2: forest rf_pool_w and the fully fine-tuned CNN-GRU
+    f = [next(x for x in c['results'] if x['k'] == 1)['rf_pool_w']['balacc'] for c in load('q_fewshot_classical/cotenant_clean/*.json')
+         if c['args']['test_session'] == M and c['args']['channel'] == ch]
+    n = [next(x for x in r['results'] if x['k'] == 1)['full']['balacc'] for r in load('q_cotenant/adapt_clean/*.json')
+         if r['args']['test_session'] == M and r['args']['channel'] == ch and r['args'].get('model') == 'cnngru']
+    for r in load('q_fewshot_seeds/clean/*.json'):
+        if r['args']['test_session'] == M and r['args']['channel'] == ch:
+            x = next(x for x in r['results'] if x['k'] == 1); f.append(x['rf_pool_w']['balacc']); n.append(x['full']['balacc'])
+    assert len(f) == len(n) == 3, (M, ch, len(f), len(n))
+    return m_sd(f), m_sd(n)
+
+
+# cells in the order of ROWS6[k][3:]; unknown columns use the score shown in Table 2 (the best of each family)
+SD6 = [
+    [acc_sd('q_prior/closed/*_w2_s0.json'), None, acc_sd('q_prior/pairs/bert_base_distilbert/*_w2_s0.json'),
+     acc_sd('q_prior/pairs/resnet50_resnet101/*_w2_s0.json'), prior_open_sd('near', 't1'), prior_open_sd('far', 't5'),
+     prior_adapt_sd('m4'), prior_adapt_sd('m6')],
+    [acc_sd('final_phase1_t4/loso-*_P1-nomem_rf_*_w2_s0.json'), acc_sd('q_prior/closed50/*_rf_*_w0.1_s0.json'),
+     acc_sd('p1_clean/pairs/bert_base_distilbert/loso-*_P1-nomem_rf_*_w2_s0.json'), acc_sd('p1_clean/pairs/resnet50_resnet101/loso-*_P1-nomem_rf_*_w2_s0.json'),
+     open_sd('near', 't1,t2,t3,t4', 'P1-nomem', 'rf_msp'), open_sd('far', 't5,t6,t7,t8', 'P1-nomem', 'rf_msp'),
+     adapt_sd('m4', 'P1-nomem')[0], adapt_sd('m6', 'P1-nomem')[0]],
+    [acc_sd('final_phase1_t4/loso-*_P1-nomem_cnngru_*_w2_s0.json'), acc_sd('q_prior/closed50/*_cnngru_*_w0.1_s0.json'),
+     acc_sd('p1_clean/pairs/bert_base_distilbert/loso-*_P1-nomem_cnngru_*_w2_s0.json'), acc_sd('p1_clean/pairs/resnet50_resnet101/loso-*_P1-nomem_cnngru_*_w2_s0.json'),
+     open_sd('near', 't1,t2,t3,t4', 'P1-nomem', 'ens_knn'), open_sd('far', 't5,t6,t7,t8', 'P1-nomem', 'ens_knn'),
+     adapt_sd('m4', 'P1-nomem')[1], adapt_sd('m6', 'P1-nomem')[1]],
+    [acc_sd('final_loso6/loso-*_P2_rf_*_w2_s0.json'), acc_sd('final_loso6/loso-*_P2_rf_*_w0.1_s0.json'),
+     acc_sd('pairs_loso/bert_base_distilbert/loso-*_P2_rf_*_w2_s0.json'), acc_sd('pairs_loso/resnet50_resnet101/loso-*_P2_rf_*_w2_s0.json'),
+     open_sd('near', 's1,s2,s3,s4', 'P2', 'rf_msp'), open_sd('far', 's7,s8,s9,s10', 'P2', 'feat_knn'),
+     adapt_sd('m5', 'P2')[0], adapt_sd('m7', 'P2')[0]],
+    [acc_sd('final_loso6/loso-*_P2_cnngru_*_w2_s0.json'), acc_sd('final_loso6/loso-*_P2_cnngru_*_w0.1_s0.json'),
+     acc_sd('pairs_loso/bert_base_distilbert/loso-*_P2_cnngru_*_w2_s0.json'), acc_sd('pairs_loso/resnet50_resnet101/loso-*_P2_cnngru_*_w2_s0.json'),
+     open_sd('near', 's1,s2,s3,s4', 'P2', 'ens_knn'), open_sd('far', 's7,s8,s9,s10', 'P2', 'ens_energy'),
+     adapt_sd('m5', 'P2')[1], adapt_sd('m7', 'P2')[1]],
+    [acc_sd('final_loso6/loso-*_fusion-nomem_cnngru_*_w2_s0.json'), acc_sd('final_loso6/loso-*_fusion-nomem_cnngru_*_w0.1_s0.json'),
+     acc_sd('pairs_loso/bert_base_distilbert/loso-*_fusion-nomem_cnngru_*_w2_s0.json'), acc_sd('pairs_loso/resnet50_resnet101/loso-*_fusion-nomem_cnngru_*_w2_s0.json'),
+     open_sd('near', 's1,s2,s3,s4', 'fusion-nomem', 'ens_knn'), open_sd('far', 's7,s8,s9,s10', 'fusion-nomem', 'ens_knn'),
+     adapt_sd('m5', 'fusion-nomem')[1], adapt_sd('m7', 'fusion-nomem')[1]],
+]
+
+
+def fmt(v, i):
+    return f'{v:.0f}' if i == 5 else f'{v:.2f}' if i >= 6 else f'{v:.3f}'
+
+
+PM = r'\,$\pm$\,'
+METRICS = [r'14 classes, 2\,s', r'14 classes, 0.1\,s', r'BERT/DistilBERT, 2\,s', r'R50/R101, 2\,s', 'near unknowns, AUROC',
+           r'far unknowns, \% rejected', 'compute co-tenant, +1 run', 'render co-tenant, +1 run']
+HEAD = [r'\begin{tabular}{lcccccc}', r'\toprule', r' & (1) prior$^\dagger$ & (2) & (3) passive & (4) & (5) & (6) active \\',
+        r' & tel., 1\,Hz & tel., 50\,Hz & tel., 50\,Hz & probe & probe & tel.\,+\,probe \\',
+        r' & forest & forest & CNN--GRU & forest & CNN--GRU & CNN--GRU \\', r'\midrule']
+print('== Table 2 with spread (mean +- s.d.; rows = Table 2 columns, columns = Table 2 rows)')
+cells = [[None] * 6 for _ in METRICS]
+for k, (r, sd) in enumerate(zip(ROWS6, SD6)):
+    for i, (v, c) in enumerate(zip(r[3:], sd)):
+        if v is not None:
+            assert fmt(c[0], i) == fmt(v, i), (k, i, c[0], v)          # the same cells as Table 2
+            cells[i][k] = fmt(c[0], i) + PM + fmt(c[1], i)
+with open(f'{OUT}/comparison_table_sd.tex', 'w') as f:
+    f.write('% generated by paper/figures/make_figures.py\n' + '\n'.join(HEAD) + '\n')
+    for i, (lab, row) in enumerate(zip(METRICS, cells)):
+        row = ['--' if c is None else c for c in row]
+        f.write(lab + ' & ' + ' & '.join(row) + r' \\' + '\n')
+        name = lab.replace(chr(92) + ',', ' ').replace(chr(92), '')
+        print(f'  {name:28s} ' + ' | '.join(c.replace(PM, ' +- ') for c in row))
+        if i in (1, 3, 5):
+            f.write(r'\midrule' + '\n')
+    f.write(r'\bottomrule' + '\n' + r'\end{tabular}' + '\n')
 print('figures written to', OUT)

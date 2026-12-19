@@ -1,4 +1,4 @@
-\begin{thebibliography}{31}
+\begin{thebibliography}{46}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -42,6 +42,17 @@ Jeff Donahue, Lisa~Anne Hendricks, Sergio Guadarrama, Marcus Rohrbach,
 \newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
   (CVPR)}, 2015.
 
+\bibitem[Dosovitskiy et~al.(2021)Dosovitskiy, Beyer, Kolesnikov, Weissenborn,
+  Zhai, Unterthiner, Dehghani, Minderer, Heigold, Gelly, Uszkoreit, and
+  Houlsby]{dosovitskiy2021image}
+Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn,
+  Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg
+  Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby.
+\newblock An image is worth 16x16 words: Transformers for image recognition at
+  scale.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
 \bibitem[Dutta et~al.(2023)Dutta, Naghibijouybari, Gupta, Abu-Ghazaleh,
   Marquez, and Barker]{dutta2023spy}
 Sankha~Baran Dutta, Hoda Naghibijouybari, Arjun Gupta, Nael Abu-Ghazaleh,
@@ -66,6 +77,14 @@ Lukas Giner, Roland Czerny, Christoph Gruber, Fabian Rauscher, Andreas Kogler,
 \newblock Generic and automated drive-by {GPU} cache attacks from the browser.
 \newblock In \emph{ACM Asia Conference on Computer and Communications Security
   (AsiaCCS)}, 2024.
+
+\bibitem[{Google Cloud}(2026)]{google2026gke}
+{Google Cloud}.
+\newblock Share {GPUs} with multiple workloads using {NVIDIA MPS}.
+\newblock
+  \url{https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nvidia-mps-gpus},
+  2026.
+\newblock Last updated 16 December 2026; accessed 19 December 2026.
 
 \bibitem[Gu et~al.(2026)Gu, Levine, Zhang, Sorensen, and Guo]{gu2026behind}
 Cheng Gu, Reese Levine, Zhenkai Zhang, Tyler Sorensen, and Yanan Guo.
@@ -93,6 +112,16 @@ Dan Hendrycks, Mantas Mazeika, and Thomas Dietterich.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2019.
 
+\bibitem[Howard et~al.(2019)Howard, Sandler, Chu, Chen, Chen, Tan, Wang, Zhu,
+  Pang, Vasudevan, Le, and Adam]{howard2019searching}
+Andrew Howard, Mark Sandler, Grace Chu, Liang-Chieh Chen, Bo~Chen, Mingxing
+  Tan, Weijun Wang, Yukun Zhu, Ruoming Pang, Vijay Vasudevan, Quoc~V. Le, and
+  Hartwig Adam.
+\newblock Searching for {MobileNetV3}.
+\newblock In \emph{IEEE/CVF International Conference on Computer Vision
+  (ICCV)}, pp.\  1314--1324, 2019.
+\newblock \doi{10.1109/ICCV.2019.00140}.
+
 \bibitem[Hu et~al.(2020)Hu, Liang, Li, Deng, Zuo, Ji, Xie, Ding, Liu, Sherwood,
   and Xie]{hu2020deepsniffer}
 Xing Hu, Ling Liang, Shuangchen Li, Lei Deng, Pengfei Zuo, Yu~Ji, Xinfeng Xie,
@@ -109,6 +138,18 @@ Prannay Khosla, Piotr Teterwak, Chen Wang, Aaron Sarna, Yonglong Tian, Phillip
 \newblock Supervised contrastive learning.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, 2020.
+
+\bibitem[Kim et~al.(2026)Kim, Lim, Shin, Shin, and Hur]{kim2026timeslice}
+Hodong Kim, Gyeongsup Lim, Seunghee Shin, Youngjoo Shin, and Junbeom Hur.
+\newblock {TIMESLICE-SANDWICH}: A {GPU} side-channel attack exploiting
+  time-sliced scheduling.
+\newblock In \emph{USENIX Security Symposium}, pp.\  5295--5314, 2026.
+
+\bibitem[Kipf \& Welling(2017)Kipf and Welling]{kipf2017semi}
+Thomas~N. Kipf and Max Welling.
+\newblock Semi-supervised classification with graph convolutional networks.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
 
 \bibitem[Lakshminarayanan et~al.(2017)Lakshminarayanan, Pritzel, and
   Blundell]{lakshminarayanan2017simple}
@@ -142,6 +183,16 @@ Ilya Loshchilov and Frank Hutter.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2019.
 
+\bibitem[Miao et~al.(2024)Miao, Zhang, Wu, Zhang, Tan, Zhang, and
+  Kandemir]{miao2024veiled}
+Yuanqing Miao, Yingtian Zhang, Dinghao Wu, Danfeng Zhang, Gang Tan, Rui Zhang,
+  and Mahmut~Taylan Kandemir.
+\newblock Veiled pathways: Investigating covert and side channels within {GPU}
+  uncore.
+\newblock In \emph{IEEE/ACM International Symposium on Microarchitecture
+  (MICRO)}, pp.\  1169--1183, 2024.
+\newblock \doi{10.1109/MICRO61859.2024.00088}.
+
 \bibitem[Monfared et~al.(2026)Monfared, Ganji, Holcomb, and
   Tajik]{monfared2026timing}
 Saleh~K. Monfared, Fatemeh Ganji, Dan Holcomb, and Shahin Tajik.
@@ -155,10 +206,44 @@ Hoda Naghibijouybari, Ajaya Neupane, Zhiyun Qian, and Nael Abu-Ghazaleh.
 \newblock In \emph{ACM SIGSAC Conference on Computer and Communications
   Security (CCS)}, 2018.
 
+\bibitem[Nazaraliyev et~al.(2025)Nazaraliyev, Zhang, Dutta, Marquez, Barker,
+  and Abu-Ghazaleh]{nazaraliyev2025refreshing}
+Ravan Nazaraliyev, Yicheng Zhang, Sankha~Baran Dutta, Andres Marquez, Kevin
+  Barker, and Nael Abu-Ghazaleh.
+\newblock Not so refreshing: Attacking {GPUs} using {RFM} {Rowhammer}
+  mitigation.
+\newblock In \emph{USENIX Security Symposium}, pp.\  5641--5660, 2025.
+
+\bibitem[{NVIDIA}(2026)]{nvidia2026mps}
+{NVIDIA}.
+\newblock {Multi-Process Service}.
+\newblock \url{https://docs.nvidia.com/deploy/mps/}, 2026.
+\newblock Sections ``When to Use MPS'' and ``Architecture''; last updated 11
+  November 2026; accessed 19 December 2026.
+
 \bibitem[Osvik et~al.(2006)Osvik, Shamir, and Tromer]{osvik2006cache}
 Dag~Arne Osvik, Adi Shamir, and Eran Tromer.
 \newblock Cache attacks and countermeasures: The case of {AES}.
 \newblock In \emph{Topics in Cryptology -- CT-RSA}, 2006.
+
+\bibitem[Patwari et~al.(2022)Patwari, Hafiz, Wang, Homayoun, Shafiq, and
+  Chuah]{patwari2022dnn}
+Kartik Patwari, Syed~Mahbub Hafiz, Han Wang, Houman Homayoun, Zubair Shafiq,
+  and Chen-Nee Chuah.
+\newblock {DNN} model architecture fingerprinting attack on {CPU-GPU} edge
+  devices.
+\newblock In \emph{IEEE European Symposium on Security and Privacy (EuroS\&P)},
+  pp.\  337--355, 2022.
+\newblock \doi{10.1109/EuroSP53844.2022.00029}.
+
+\bibitem[Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
+  Sutskever]{radford2019language}
+Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya
+  Sutskever.
+\newblock Language models are unsupervised multitask learners.
+\newblock Technical report, OpenAI, 2019.
+\newblock URL
+  \url{https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf}.
 
 \bibitem[Rahman \& Tajdari(2026)Rahman and Tajdari]{rahman2026detecting}
 Robi Rahman and Sabiha Tajdari.
@@ -178,6 +263,21 @@ Victor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf.
   and lighter.
 \newblock \emph{arXiv preprint arXiv:1910.01108}, 2019.
 
+\bibitem[Simonyan \& Zisserman(2015)Simonyan and Zisserman]{simonyan2015very}
+Karen Simonyan and Andrew Zisserman.
+\newblock Very deep convolutional networks for large-scale image recognition.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2015.
+
+\bibitem[Sirinam et~al.(2019)Sirinam, Mathews, Rahman, and
+  Wright]{sirinam2019triplet}
+Payap Sirinam, Nate Mathews, Mohammad~Saidur Rahman, and Matthew Wright.
+\newblock Triplet fingerprinting: More practical and portable website
+  fingerprinting with {N}-shot learning.
+\newblock In \emph{ACM SIGSAC Conference on Computer and Communications
+  Security (CCS)}, pp.\  1131--1148, 2019.
+\newblock \doi{10.1145/3319535.3354217}.
+
 \bibitem[Snell et~al.(2017)Snell, Swersky, and Zemel]{snell2017prototypical}
 Jake Snell, Kevin Swersky, and Richard~S. Zemel.
 \newblock Prototypical networks for few-shot learning.
@@ -188,6 +288,13 @@ Jake Snell, Kevin Swersky, and Richard~S. Zemel.
 Yiyou Sun, Yifei Ming, Xiaojin Zhu, and Yixuan Li.
 \newblock Out-of-distribution detection with deep nearest neighbors.
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2022.
+
+\bibitem[van~der Maaten \& Hinton(2008)van~der Maaten and
+  Hinton]{vandermaaten2008visualizing}
+Laurens van~der Maaten and Geoffrey Hinton.
+\newblock Visualizing data using t-{SNE}.
+\newblock \emph{Journal of Machine Learning Research}, 9\penalty0
+  (86):\penalty0 2579--2605, 2008.
 
 \bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
   Kaiser, and Polosukhin]{vaswani2017attention}
@@ -203,6 +310,28 @@ Junyi Wei, Yicheng Zhang, Zhe Zhou, Zhou Li, and Mohammad~Abdullah Al~Faruque.
   context-switching side-channel.
 \newblock In \emph{IEEE/IFIP International Conference on Dependable Systems and
   Networks (DSN)}, 2020.
+
+\bibitem[Xie et~al.(2017)Xie, Girshick, Doll{\'a}r, Tu, and
+  He]{xie2017aggregated}
+Saining Xie, Ross Girshick, Piotr Doll{\'a}r, Zhuowen Tu, and Kaiming He.
+\newblock Aggregated residual transformations for deep neural networks.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}, pp.\  5987--5995, 2017.
+\newblock \doi{10.1109/CVPR.2017.634}.
+
+\bibitem[Yang et~al.(2024)Yang, Yang, Zhang, Hui, Zheng, Yu, Li, Liu, Huang,
+  Wei, Lin, Yang, Tu, Zhang, Yang, Yang, Zhou, Lin, Dang, Lu, Bao, Yang, Yu,
+  Li, Xue, Zhang, Zhu, Men, Lin, Li, Tang, Xia, Ren, Ren, Fan, Su, Zhang, Wan,
+  Liu, Cui, Zhang, and Qiu]{yang2024qwen25}
+An~Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen Yu,
+  Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang,
+  Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang
+  Lin, Kai Dang, Keming Lu, Keqin Bao, Kexin Yang, Le~Yu, Mei Li, Mingfeng Xue,
+  Pei Zhang, Qin Zhu, Rui Men, Runji Lin, Tianhao Li, Tianyi Tang, Tingyu Xia,
+  Xingzhang Ren, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yu~Wan,
+  Yuqiong Liu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu.
+\newblock {Qwen2.5} technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
 
 \bibitem[Zhang et~al.(2025)Zhang, Nazaraliyev, Dutta, Marquez, Barker, and
   Abu-Ghazaleh]{zhang2025nvbleed}
