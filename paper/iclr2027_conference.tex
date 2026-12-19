@@ -170,7 +170,7 @@ The victim and the attacker are unprivileged processes of different tenants on o
 
 \subsection{Data collection}
 
-All data come from one RTX 4070 Super (56 SMs, 48\,MiB L2, 220\,W power limit). We lock the memory clock at 10501\,MHz and the SM clock at 1800\,MHz, a setting that every workload sustains under the power limit. Otherwise the driver changes clocks with load and temperature, so the same workload varies from run to run. A run is one victim process: 3\,s of warm-up followed by 8\,s of capture. A session runs every configuration several times in shuffled order, normally after a 20-minute cold start. Probe sessions record both signals; telemetry-only sessions use neither MPS nor the probe. The session is our unit of generalisation: in a pilot before the main study, identical ResNet-50 runs recorded an hour apart could be told apart at 0.73, so every model is tested on a session it never saw. The 14 known classes are seven vision models, ResNet-18/50/101 \citep{he2016deep}, ResNeXt-50 \citep{xie2017aggregated}, VGG-16 \citep{simonyan2015very}, MobileNet-V3 \citep{howard2019searching} and \mbox{ViT-B/16} \citep{dosovitskiy2021image}; four language models, BERT-base \citep{devlin2019bert}, DistilBERT \citep{sanh2019distilbert}, GPT-2 \citep{radford2019language} and Qwen2.5-0.5B \citep{yang2024qwen25}; SGEMM (single-precision matrix multiplication), an integer-hash kernel and an idle GPU. Each runs at up to three batch or problem sizes (39 configurations, pooled per class). Four short sessions (one without a cold start) record five kinds of workload never used in training: a ResNet-18 training step, a graph convolutional network \citep[GCN;][]{kipf2017semi}, a 3-D video CNN, batched FFT and radix sort. We also record three OpenGL renderers and sessions with a third process as co-tenant: data loading, compute (an unrelated training job) or a 60\,Hz renderer. Table~\ref{tab:sessions} lists all 40 sessions.
+All data come from one RTX 4070 Super (56 SMs, 48\,MiB L2, 220\,W power limit). We lock the memory clock at 10501\,MHz and the SM clock at 1800\,MHz, a setting that every workload sustains under the power limit. Otherwise the driver changes clocks with load and temperature, so the same workload varies from run to run. A run is one victim process: 3\,s of warm-up followed by 8\,s of capture. A session runs every configuration several times in shuffled order, normally after a 20-minute cold start. Probe sessions record both signals; telemetry-only sessions use neither MPS nor the probe. The session is our unit of generalisation: in a pilot before the main study, identical ResNet-50 runs recorded an hour apart could be told apart at 0.73, so every model is tested on a session it never saw. The 14 known classes are seven vision models, ResNet-18/50/101 \citep{he2016deep}, ResNeXt-50 \citep{xie2017aggregated}, VGG-16 \citep{simonyan2015very}, MobileNet-V3 \citep{howard2019searching} and \mbox{ViT-B/16} \citep{dosovitskiy2021image}; four language models, BERT-base \citep{devlin2019bert}, DistilBERT \citep{sanh2019distilbert}, GPT-2 \citep{radford2019language} and Qwen2.5-0.5B \citep{yang2024qwen25}; SGEMM (single-precision matrix multiplication), an integer-hash kernel and an idle GPU. Each runs at up to three batch or problem sizes (39 configurations, pooled per class). Four short sessions (one without a cold start) record five kinds of workload never used in training: a ResNet-18 training step, a graph convolutional network \citep[GCN;][]{kipf2017semi}, a 3-D video CNN, batched FFT and radix sort. We also record three OpenGL renderers and sessions with a third process as co-tenant: data loading, compute (an unrelated training job) or a 60\,Hz renderer. The four later probe sessions, s7--s10, were recorded two days after s6.
 
 \subsection{Model, baseline and decisions}
 
@@ -185,7 +185,7 @@ All data come from one RTX 4070 Super (56 SMs, 48\,MiB L2, 220\,W power limit). 
 \section{Experiments}
 \label{sec:exp}
 
-Unless otherwise stated, every experiment trains on some sessions and tests on one it has not seen. Windows from one session are not independent, so the unit of replication is the held-out session (3--6 per experiment, but one or two per co-tenant type). We report balanced accuracy (the mean of per-class recalls) over windows; ``$\pm$'' is the standard deviation over held-out sessions, and we call two results \emph{tied} when they differ by less than about one standard deviation. Telemetry results use the telemetry-only sessions, so that neither MPS nor the probe alters the telemetry; probe and fusion results use the probe sessions. Most neural results use one seed; co-tenant adaptation averages three. Tables~\ref{tab:closed}--\ref{tab:tried} and Figures~\ref{fig:confusion}--\ref{fig:cotenant} are in Appendix~\ref{app:more}; Figures~\ref{fig:traces}, \ref{fig:unknowns} and~\ref{fig:confusion} show qualitative results.
+Unless otherwise stated, every experiment trains on some sessions and tests on one it has not seen. Windows from one session are not independent, so the unit of replication is the held-out session (3--6 per experiment, but one or two per co-tenant type). We report balanced accuracy (the mean of per-class recalls) over windows; ``$\pm$'' is the standard deviation over held-out sessions, and we call two results \emph{tied} when they differ by less than about one standard deviation. Telemetry results use the telemetry-only sessions, so that neither MPS nor the probe alters the telemetry; probe and fusion results use the probe sessions. Most neural results use one seed; co-tenant adaptation averages three. Tables~\ref{tab:closed}--\ref{tab:spread} and Figures~\ref{fig:confusion}--\ref{fig:cotenant} are in Appendix~\ref{app:more}; Figures~\ref{fig:traces}, \ref{fig:unknowns} and~\ref{fig:confusion} show qualitative results.
 
 \subsection{Comparison with the prior pipeline}
 \label{sec:headline}
@@ -317,7 +317,7 @@ Figure~\ref{fig:probe} illustrates the probe and shows the distribution of its l
 \section{Additional results}
 \label{app:more}
 
-Tables~\ref{tab:closed}--\ref{tab:open} and Figures~\ref{fig:confusion}--\ref{fig:cotenant} give the full results behind Section~\ref{sec:exp}. Table~\ref{tab:spread} adds the spread of every cell of Table~\ref{tab:comparison}, Table~\ref{tab:sessions} lists the 40 sessions, and Table~\ref{tab:tried} lists the design alternatives we tried and what each taught us. A shorter schedule (8 crops per run per epoch, up to 60 epochs, patience~12) trains the models of the days-later and rendering tests, the clean baselines of Figure~\ref{fig:cotenant} (leave one session out on t5--t8 and s7--s10), the models tested under a co-tenant without adaptation, the hardest pairs on the four later sessions and the embeddings of Figure~\ref{fig:unknowns}a,b; co-tenant adaptation starts from models trained with the full schedule of Section~\ref{sec:methods}.
+Tables~\ref{tab:closed}--\ref{tab:open} and Figures~\ref{fig:confusion}--\ref{fig:cotenant} give the full results behind Section~\ref{sec:exp}. Table~\ref{tab:spread} adds the spread of every cell of Table~\ref{tab:comparison}. A shorter schedule (8 crops per run per epoch, up to 60 epochs, patience~12) trains the models of the days-later and rendering tests, the clean baselines of Figure~\ref{fig:cotenant} (leave one session out on t5--t8 and s7--s10), the models tested under a co-tenant without adaptation, the hardest pairs on the four later sessions and the embeddings of Figure~\ref{fig:unknowns}a,b; co-tenant adaptation starts from models trained with the full schedule of Section~\ref{sec:methods}.
 
 \paragraph{Where the gain comes from, step by step.} Table~\ref{tab:comparison} shows five effects. (i) Sampling at 50\,Hz instead of 1\,Hz (row 1$\to$2) changes closed-set accuracy little, but makes 0.1\,s windows possible and raises far-unknown rejection from 90\,\% to 96\,\%. (ii) Swapping the forest for the CNN--GRU on telemetry (row 2$\to$3) lowers closed-set accuracy (0.983 to 0.941) but raises near-unknown AUROC from 0.80 to 0.89 and improves co-tenant adaptation. (iii) Swapping telemetry for the probe with the forest kept (row 2$\to$4) raises 0.1\,s accuracy from 0.973 to 0.996, the ResNet pair from 0.93 to 1.00 and near-unknown AUROC from 0.80 to 0.95. This step also changes the sessions, from telemetry-only to probe sessions with MPS. (iv) On the probe, the CNN--GRU (row 5) separates BERT from DistilBERT better than the forest at 2\,s (0.98 against 0.90, and 0.98 against 0.93 on four later sessions; at 0.1--1\,s the forest reaches 0.97--0.99) and ties or slightly beats it elsewhere, except under a rendering co-tenant. (v) Adding telemetry to the probe CNN--GRU (row 5$\to$6) raises far-unknown rejection from 96 to 100\,\% and co-tenant accuracy from 0.57 to 0.65 (compute) and from 0.27 to 0.52 (rendering), leaves closed-set accuracy (0.998 to 0.999), the BERT pair (0.981 to 0.978) and near-unknown AUROC (0.947 to 0.951) almost unchanged, and lowers the ResNet pair from 1.000 to 0.961 on the first three probe sessions (from 1.000 to 0.994 on the four later ones).
 
@@ -377,7 +377,7 @@ Fusion    & \pair{0.854$\pm$0.007}{0.862$\pm$0.008} & \pair{0.955$\pm$0.004}{0.9
 \end{figure}
 
 \begin{table}[ht]
-\caption{Open-set rejection, 2\,s windows. Near unknowns: 4 of 14 classes held out, 3 rotations $\times$ 4 held-out sessions, AUROC. Far unknowns: 5 unseen kinds of workload, 4 held-out sessions, percentage of unknown windows rejected at a 5\,\% false-alarm rate. Mean $\pm$ s.d.\ over held-out sessions (near: the 3 rotations averaged within each session). Sessions: near, t1--t4 and s1--s4; far, t5--t8 with f2t and s7--s10 with f2 (Table~\ref{tab:sessions}). Best classical and best learned score in bold.}
+\caption{Open-set rejection, 2\,s windows. Near unknowns: 4 of 14 classes held out, 3 rotations $\times$ 4 held-out sessions, AUROC. Far unknowns: 5 unseen kinds of workload, 4 held-out sessions, percentage of unknown windows rejected at a 5\,\% false-alarm rate. Mean $\pm$ s.d.\ over held-out sessions (near: the 3 rotations averaged within each session). Sessions: near, t1--t4 (telemetry-only) and s1--s4 (probe); far, t5--t8 and s7--s10, with the unseen workloads from two short sessions. Best classical and best learned score in bold.}
 \label{tab:open}
 \centering
 \footnotesize
@@ -412,56 +412,6 @@ Fusion    & \pair{0.854$\pm$0.007}{0.862$\pm$0.008} & \pair{0.955$\pm$0.004}{0.9
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{figures/comparison_table_sd.tex}}
-\end{table}
-
-\begin{table}[ht]
-\caption{The 40 recording sessions. Probe sessions record telemetry and the probe under MPS; telemetry-only sessions use neither MPS nor the probe. The ``four later'' probe sessions, s7--s10, were recorded two days after s6.}
-\label{tab:sessions}
-\centering
-\footnotesize
-\begin{tabular}{@{}p{0.15\linewidth}p{0.26\linewidth}p{0.51\linewidth}@{}}
-\toprule
-Sessions & Recording & Used for \\
-\midrule
-\raggedright t1--t4 & \raggedright telemetry only, 14 classes & \raggedright closed set, hardest pairs and near unknowns on telemetry (Tables~\ref{tab:comparison}, \ref{tab:closed} and~\ref{tab:open}; Figures~\ref{fig:traces}, \ref{fig:tti}, \ref{fig:unknowns}a and~\ref{fig:confusion}) \tabularnewline
-\raggedright t5--t8 & \raggedright telemetry only, 14 classes & \raggedright far unknowns (with f2t), enrolment (Table~\ref{tab:enrol}), PCIe throughput and the clean models of the co-tenant tests, on telemetry \tabularnewline
-\raggedright s1--s6 & \raggedright probe, 14 classes & \raggedright closed set on the probe and fusion (Tables~\ref{tab:comparison} and~\ref{tab:closed}; Figures~\ref{fig:traces}, \ref{fig:tti}, \ref{fig:unknowns}b, \ref{fig:probe} and~\ref{fig:confusion}); s1--s3: hardest pairs, other encoders; s1--s4: near unknowns, enrolment, Appendix~\ref{sec:carry} \tabularnewline
-\raggedright s7--s10 & \raggedright probe, 14 classes & \raggedright days-later test, far unknowns (with f2; Figure~\ref{fig:unknowns}c), clean models of the co-tenant tests, later-session checks \tabularnewline
-\raggedright f1, f2 & \raggedright probe, 5 far unknowns & \raggedright f1: Figure~\ref{fig:unknowns}b; f2: far unknowns in Tables~\ref{tab:comparison} and~\ref{tab:open} \tabularnewline
-\raggedright f1t, f2t & \raggedright telemetry only, 5 far unknowns & \raggedright f1t: Figure~\ref{fig:unknowns}a; f2t: far unknowns in Tables~\ref{tab:comparison} and~\ref{tab:open} \tabularnewline
-\raggedright m1--m7 & \raggedright 14 classes and a co-tenant & \raggedright data loading (m1, m2 telemetry only; m3 probe), compute (m4 telemetry only; m5 probe), rendering (m6 telemetry only; m7 probe) \tabularnewline
-\raggedright t9--t11, s11--s13 & \raggedright telemetry only (t), probe (s); 17 classes & \raggedright rendering victims (Appendix~\ref{app:more}) \tabularnewline
-\raggedright s1\_dvfs2505 & \raggedright probe, 14 classes, SM clock at 2505\,MHz & \raggedright clock change (Appendix~\ref{sec:carry}) \tabularnewline
-\raggedright w1--w4 & \raggedright probe, ResNet-50 and BERT controls & \raggedright weight values and memory placement (Appendix~\ref{sec:carry}) \tabularnewline
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[ht]
-\caption{Design choices, the alternatives we tried, and what each taught us. The first two rows are settings of the earlier pilot and of the 2505\,MHz pilot session that we then replaced. Every number appears in the place cited.}
-\label{tab:tried}
-\centering
-\footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.15\linewidth}p{0.21\linewidth}p{0.42\linewidth}p{0.12\linewidth}@{}}
-\toprule
-Choice & Alternative & Result and lesson & Where \\
-\midrule
-\raggedright Unit of evaluation & \raggedright runs of one session & \raggedright identical ResNet-50 runs an hour apart are told apart at 0.73, so tests hold out whole sessions & \raggedright Sec.~\ref{sec:methods}, App.~\ref{sec:carry} \tabularnewline
-\raggedright SM clock & \raggedright 2505\,MHz & \raggedright ViT-B/16 and SGEMM hit the power limit; the probe model trained at 1800\,MHz falls to 0.46 there, and three runs per class restore it to 0.96 & \raggedright App.~\ref{sec:carry} \tabularnewline
-\raggedright Telemetry fields & \raggedright PCIe throughput & \raggedright 0.95 alone, 0.47 with a data-loading tenant (forest): dropped, like memory used and the memory clock & \raggedright Sec.~\ref{sec:methods} \tabularnewline
-\raggedright Telemetry rate & \raggedright 1\,Hz instead of 50\,Hz & \raggedright 0.975 against 0.983 at 2\,s, but no 0.1\,s windows and 90 instead of 96\,\% of far unknowns rejected & \raggedright Table~\ref{tab:comparison} \tabularnewline
-\raggedright Telemetry normalisation & \raggedright per-window z-scoring & \raggedright forest 0.983 to 0.425: telemetry carries level, so keep it & \raggedright App.~\ref{sec:carry} \tabularnewline
-\raggedright Probe normalisation & \raggedright training-set z-scoring & \raggedright 0.957 against 0.992 with hybrid normalisation: the probe carries shape & \raggedright App.~\ref{sec:carry} \tabularnewline
-\raggedright Telemetry augmentation & \raggedright gain, offset, noise and masking & \raggedright 0.943 to 0.868: it erases the levels, so none & \raggedright App.~\ref{sec:carry} \tabularnewline
-\raggedright Encoder & \raggedright 1-D ResNet, GRU alone, Transformer & \raggedright probe 0.998, 0.992, 0.992 against 0.994; telemetry 1-D ResNet 0.976 against 0.941: a convolution-only encoder does as well on known classes & \raggedright App.~\ref{app:more} \tabularnewline
-\raggedright Training objective & \raggedright prototypical, supervised contrastive, outlier exposure & \raggedright near-unknown AUROC falls (0.930 to 0.898 and 0.902; ensemble 0.947 to 0.912) & \raggedright App.~\ref{app:more} \tabularnewline
-\raggedright Class definition & \raggedright 39 configurations as sub-classes & \raggedright near-unknown AUROC rises to 0.969 (probe) and 0.976 (fusion) & \raggedright App.~\ref{app:more} \tabularnewline
-\raggedright Unknown score & \raggedright forest probability, feature $k$NN, Isolation Forest & \raggedright probe far unknowns 37 against 91\,\% rejected: the forest's score, not its features, fails; Isolation Forest weakest (0.60--0.67) & \raggedright Table~\ref{tab:open}, App.~\ref{app:more} \tabularnewline
-\raggedright Enrolment & \raggedright prototypes in the frozen embedding & \raggedright new-class recall 0.38 at $k=3$; new head rows 0.94, retrained forest 0.95 & \raggedright App.~\ref{app:more} \tabularnewline
-\raggedright Co-tenant & \raggedright training on the other co-tenant types & \raggedright 0.07--0.31 on a new type; one labelled run under it gives 0.52--0.73 & \raggedright Sec.~\ref{sec:cotenant} \tabularnewline
-\bottomrule
-\end{tabular}
 \end{table}
 
 \end{document}
